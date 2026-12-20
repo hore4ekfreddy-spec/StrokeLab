@@ -296,6 +296,41 @@
       background: #0c101b; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px;
       padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+    .settings-live-preview {
+      position: relative; width: 100%; height: 96px; border-radius: var(--radius-md);
+      border: 1px solid rgba(var(--accent-rgb), 0.36); overflow: hidden;
+      background-color: var(--bg); margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: border-radius 0.2s, background-color 0.25s, border-color 0.25s;
+    }
+    .settings-live-preview.grid-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .settings-live-preview.grid-lines {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .slp-card {
+      position: relative; z-index: 1; padding: 9px 12px; border-radius: var(--radius-md);
+      background: rgba(15, 22, 36, 0.78); border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-direction: column; gap: 2px; text-align: left; backdrop-filter: blur(8px);
+    }
+    .slp-card b { font-size: 12px; color: #fff; }
+    .slp-card span { font-size: 10px; color: var(--muted); }
+    .slp-stroke-svg { width: 140px; height: 64px; flex-shrink: 0; }
+    @media (max-width: 680px) {
+      .settings-tabs { grid-template-columns: repeat(2, 1fr); }
+      .setting-row { flex-wrap: wrap; gap: 8px; }
+      .seg-pills { flex-wrap: wrap; }
+      .modal-card { padding: 18px 14px; }
+      .modal-actions { grid-template-columns: 1fr; }
+      .slp-stroke-svg { width: 106px; }
+      .profile-ranked-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+    }
     #brush-preview-canvas { width: 100%; height: 56px; display: block; }
     @media (max-width: 1040px) {
       .catalog-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -652,6 +687,36 @@
       transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease;
     }
     .news-item:hover { transform: translateX(3px); border-color: rgba(var(--accent-rgb), 0.34); background: rgba(var(--accent-rgb), 0.06); }
+    .news-item.news-ranked-beta {
+      position: relative;
+      background:
+        linear-gradient(118deg, rgba(251, 191, 36, 0.22) 0%, rgba(245, 158, 11, 0.14) 36%, rgba(239, 68, 68, 0.22) 100%),
+        rgba(12, 11, 18, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 0 22px rgba(245, 158, 11, 0.14), 0 0 26px rgba(239, 68, 68, 0.12);
+    }
+    .news-item.news-ranked-beta:hover {
+      border-color: rgba(248, 113, 113, 0.72);
+      background:
+        linear-gradient(118deg, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.18) 36%, rgba(239, 68, 68, 0.28) 100%),
+        rgba(14, 12, 20, 0.78);
+    }
+    .news-beta-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .news-beta-head h4 {
+      margin: 0;
+      background: linear-gradient(95deg, #fde68a 0%, #fbbf24 42%, #f87171 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .news-beta-pill {
+      font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase;
+      background: linear-gradient(120deg, #fbbf24, #ef4444); color: #160a06; flex-shrink: 0;
+    }
+    .weekly-cut-body { display: flex; align-items: center; gap: 11px; }
+    .weekly-cut-chest {
+      width: 56px; height: 56px; object-fit: contain; flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 0 10px rgba(251, 191, 36, 0.28));
+      animation: vsFloatLeft 4.4s ease-in-out infinite;
+    }
     .news-item h4 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
     .news-item p { margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.48; }
 
@@ -2027,7 +2092,10 @@
               <span class="card-title">Срез руки · Неделя</span>
               <span class="pill-tag" id="weekly-cut-pill" style="background:rgba(192,132,252,0.16);border-color:rgba(192,132,252,0.42);color:#e9d5ff;">0 / 150</span>
             </div>
-            <div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;">Нарисуй <b>150 чистых штрихов</b> (760+ очк.) за неделю — забери <b>+150 Строк ✦</b> и <b>Капсулу художника</b> (случайный стиль, рамка или аура!).</div>
+            <div class="weekly-cut-body">
+              <img class="weekly-cut-chest" src="assets/weekly-capsule.png" alt="" />
+              <div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;">Нарисуй <b>150 чистых штрихов</b> (760+ очк.) — забери <b>+150 Строк ✦</b> и случайный стиль, рамку или обводку!</div>
+            </div>
             <div class="quest-bar" style="height:7px;"><div class="quest-fill" id="weekly-cut-bar" style="width:0%;background:linear-gradient(90deg,#c084fc,#38bdf8,#c084fc);background-size:220% 100%;"></div></div>
             <button class="weekly-cut-btn" id="weekly-claim-btn" disabled>Осталось 150 чистых штрихов</button>
           </div>
@@ -2038,15 +2106,18 @@
           <div class="card news-card">
             <div class="card-header">
               <span class="card-title">Что нового</span>
-              <span class="pill-tag">v1.6</span>
+              <span class="pill-tag">v2.1</span>
+            </div>
+            <div class="news-item news-ranked-beta">
+              <div class="news-beta-head">
+                <h4>Бета рейтингового режима: Усердие и Отвага</h4>
+                <span class="news-beta-pill">Бета</span>
+              </div>
+              <p>Две лиги с отдельными страницами, 17 медалями, редкими цветными раундами в Усердии и тремя боссами со своими эмблемами — Керн, Бастион и Манекен. Баланс и очки ещё докручиваем по вашим тестам.</p>
             </div>
             <div class="news-item">
-              <h4>Торс 3D, Кисть руки и Градация тона (всего 28)</h4>
-              <p>Добавили сборку плечевого пояса и рёбер в ракурсах, упрощённый 3D-блок ладони и штриховку с переходом тона от тени к свету.</p>
-            </div>
-            <div class="news-item">
-              <h4>Живой разбор ошибок и график по навыкам</h4>
-              <p>После каждого штриха видно точную причину потери очков, а в «Графике прогресса» теперь можно выбрать любое отдельное упражнение.</p>
+              <h4>Свои треки, сундук недели и 3D-подсказки</h4>
+              <p>Добавили 3-й трек (Carbon Sight), сундук для недельного «Среза руки», пошаговые метки в сложных 3D-упражнениях и живое превью в настройках.</p>
             </div>
           </div>
 
@@ -2352,10 +2423,10 @@
   <div class="ranked-hud-panel" id="ranked-hud-panel">
     <div class="ranked-tag-pill gold" id="ranked-gold-pill" style="display:none;">✦ Золотое испытание · ×2 DP</div>
     <div class="boss-bar-card" id="boss-bar-card" style="display:none;">
-      <img class="boss-hud-ico" src="assets/ranked-boss.png" alt="" />
+      <img class="boss-hud-ico" id="boss-hud-ico" src="assets/boss-kern.png" alt="" />
       <div class="boss-bar-main">
         <div class="boss-bar-top">
-          <span class="boss-bar-name" id="boss-bar-name">КОРОЛЬ ЛИНИЙ</span>
+          <span class="boss-bar-name" id="boss-bar-name">КЕРН</span>
           <span class="boss-bar-phase" id="boss-bar-phase">Фаза 1/3 · 1000 HP</span>
         </div>
         <div class="boss-hp-track">
@@ -2400,8 +2471,8 @@
   <div id="boss-intro-overlay" aria-hidden="true">
     <div class="boss-intro-box">
       <span class="boss-intro-kicker" id="boss-intro-kicker">☠ ВНЕЗАПНЫЙ БОСС-РАУНД</span>
-      <img class="boss-intro-skull" src="assets/ranked-boss.png" alt="" />
-      <h2 class="boss-intro-name" id="boss-intro-name">КОРОЛЬ ЛИНИЙ</h2>
+      <img class="boss-intro-skull" id="boss-intro-skull" src="assets/boss-kern.png" alt="" />
+      <h2 class="boss-intro-name" id="boss-intro-name">КЕРН</h2>
       <p class="boss-intro-sub" id="boss-intro-sub">3 фазы · 1000 HP · Бей точно и уверенно</p>
     </div>
   </div>
@@ -2498,6 +2569,17 @@
       </div>
 
       <div class="settings-section active" data-pane="theme">
+        <div class="settings-live-preview grid-dots" id="settings-live-preview">
+          <div class="slp-card">
+            <b id="slp-label">Точки · Ночь</b>
+            <span id="slp-sub">Мягкие углы · Карандаш</span>
+          </div>
+          <svg class="slp-stroke-svg" viewBox="0 0 140 64" fill="none">
+            <path d="M12 46 C 36 10, 68 58, 128 16" stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round" id="slp-path" />
+            <circle cx="12" cy="46" r="4" fill="var(--accent)" />
+            <circle cx="128" cy="16" r="4" fill="#fff" />
+          </svg>
+        </div>
         <div class="settings-label">Тема и холст</div>
         <div class="setting-row"><span>❄️ Новогодняя тема (снег и огоньки в меню)</span><button class="switch on" id="set-holiday"></button></div>
         <div class="setting-row">
@@ -2599,6 +2681,7 @@
           <div class="seg-pills">
             <button class="seg-btn ambient-opt active" data-amb="calm">Спокойная</button>
             <button class="seg-btn ambient-opt" data-amb="rock">Бодрый рок</button>
+            <button class="seg-btn ambient-opt" data-amb="carbon">Драйв</button>
             <button class="seg-btn ambient-opt" data-amb="rain">Дождь</button>
           </div>
         </div>
@@ -3208,30 +3291,30 @@
         frame_gold:  { cls: 'gold',  name: 'Золотой лавр',   img: 'assets/frame-gold.png' }
       };
       const AURA_DEFS = {
-        aura_emerald: { cls: 'emerald', name: 'Изумрудный пульс' },
-        aura_gold:    { cls: 'gold',    name: 'Золотая печать' },
-        aura_valor:   { cls: 'valor',   name: 'Алый разлом' }
+        aura_emerald: { cls: 'emerald', name: 'Изумруд' },
+        aura_gold:    { cls: 'gold',    name: 'Золото' },
+        aura_valor:   { cls: 'valor',   name: 'Алая' }
       };
       const THEME_NAMES = {
-        minimal: 'Стандартный стиль', glow: 'Неоновое свечение', warm: 'Тёплый графит', neon: 'Неон-призма',
-        obsidian: 'Обсидиан', gold: 'Золотое перо', cyber: 'Кибер-сетка', inkpaper: 'Бумага и тушь',
-        aurora: 'Северное сияние', crimson: 'Алый рассвет', imperial: 'Императорский янтарь'
+        minimal: 'База', glow: 'Неон', warm: 'Тёплый графит', neon: 'Градиент',
+        obsidian: 'Обсидиан', gold: 'Золото', cyber: 'Сетка', inkpaper: 'Бумага и тушь',
+        aurora: 'Сияние', crimson: 'Бордовый', imperial: 'Янтарь'
       };
       const SHOP_ITEMS = [
-        { id: 'obsidian',     kind: 'theme', name: 'Обсидиан',              cost: 180, reqText: 'Матовый карбон со строгим бликом',    previewCss: 'repeating-linear-gradient(135deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 10px), linear-gradient(145deg,#181c28,#090b10)' },
-        { id: 'gold',         kind: 'theme', name: 'Золотое перо',          cost: 180, reqText: 'Или закрой ветку «Уверенная линия»',  previewCss: 'linear-gradient(135deg,#f59e0b,#78350f)', unlockCheck: (m) => m.branchDone.lines },
-        { id: 'cyber',        kind: 'theme', name: 'Кибер-сетка',           cost: 240, reqText: 'Или закрой ветку «Перспектива»',      previewCss: "linear-gradient(145deg,rgba(8,22,38,0.45),rgba(10,15,28,0.72)), url('assets/theme-cyber.jpg') center/cover", unlockCheck: (m) => m.branchDone.perspective },
-        { id: 'inkpaper',     kind: 'theme', name: 'Бумага и тушь',         cost: 220, reqText: 'Или держи серию от 7 дней подряд',    previewCss: "linear-gradient(145deg,rgba(247,245,240,0.45),rgba(226,232,240,0.55)), url('assets/theme-inkpaper.jpg') center/cover", lightText: false, unlockCheck: (_, p) => (p.streak || 0) >= 7 },
-        { id: 'aurora',       kind: 'theme', name: 'Северное сияние',       cost: 320, reqText: 'Или освой 12+ навыков (800+ очк.)',     previewCss: "linear-gradient(145deg,rgba(10,18,28,0.35),rgba(16,12,28,0.65)), url('assets/theme-aurora.jpg') center/cover", unlockCheck: (m) => m.mastered >= 12 },
-        { id: 'crimson',      kind: 'theme', name: 'Алый рассвет',          cost: 320, reqText: 'Стиль лиги Отваги — бархатный рубин', previewCss: 'radial-gradient(circle at 20% 50%,rgba(239,68,68,0.42),transparent 65%), linear-gradient(145deg,#2a0b12,#0c0910)' },
-        { id: 'imperial',     kind: 'theme', name: 'Императорский янтарь',  cost: 380, reqText: 'Стиль лиги Усердия — матовое золото', previewCss: 'radial-gradient(circle at 80% 35%,rgba(251,191,36,0.4),transparent 65%), linear-gradient(145deg,#261c09,#0d0b09)' },
-        { id: 'frame_ring',   kind: 'frame', name: 'Рамка: Орбита штриха',  cost: 120, reqText: 'Награда активности (120 Строк)',      previewCss: 'radial-gradient(circle at 25% 50%, rgba(56,189,248,0.22), #0b101d)', img: 'assets/frame-ring.png' },
-        { id: 'frame_cyber',  kind: 'frame', name: 'Рамка: Кибер-контур',   cost: 220, reqText: 'Или закрой ветку «Голова и анатомия»', previewCss: 'radial-gradient(circle at 25% 50%, rgba(34,211,238,0.24), #091322)', img: 'assets/frame-cyber.png', unlockCheck: (m) => m.branchDone.anatomy },
-        { id: 'frame_prism',  kind: 'frame', name: 'Рамка: Призма мастера', cost: 260, reqText: 'Или набей серию комбо от x8',          previewCss: 'radial-gradient(circle at 25% 50%, rgba(192,132,252,0.25), #130c22)', img: 'assets/frame-prism.png', unlockCheck: (_, p) => (p.bestCombo || 0) >= 8 },
-        { id: 'frame_gold',   kind: 'frame', name: 'Рамка: Золотой лавр',   cost: 280, reqText: 'Или освой 15+ навыков (800+ очк.)',     previewCss: 'radial-gradient(circle at 25% 50%, rgba(251,191,36,0.24), #1a1409)', img: 'assets/frame-gold.png', unlockCheck: (m) => m.mastered >= 15 },
-        { id: 'aura_emerald', kind: 'aura',  name: 'Аура: Изумрудный пульс',cost: 240, reqText: 'Живое изумрудное свечение карточки',  previewCss: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.42), #071310 72%)' },
-        { id: 'aura_gold',    kind: 'aura',  name: 'Аура: Золотая печать',  cost: 340, reqText: 'Живое золотое свечение карточки',     previewCss: 'radial-gradient(circle at 50% 50%, rgba(251,191,36,0.46), #151006 72%)' },
-        { id: 'aura_valor',   kind: 'aura',  name: 'Аура: Алый разлом',     cost: 420, reqText: 'Агрессивный пульсирующий алый контур',previewCss: 'radial-gradient(circle at 50% 50%, rgba(239,68,68,0.48), #17080b 72%)' }
+        { id: 'obsidian',     kind: 'theme', name: 'Обсидиан',              cost: 180, reqText: 'Матовый тёмный фон с диагональным бликом', previewCss: 'repeating-linear-gradient(135deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 10px), linear-gradient(145deg,#181c28,#090b10)' },
+        { id: 'gold',         kind: 'theme', name: 'Золото',                cost: 180, reqText: 'Или закрой ветку «Уверенная линия»',       previewCss: 'linear-gradient(135deg,#f59e0b,#78350f)', unlockCheck: (m) => m.branchDone.lines },
+        { id: 'cyber',        kind: 'theme', name: 'Сетка',                 cost: 240, reqText: 'Или закрой ветку «Перспектива»',           previewCss: "linear-gradient(145deg,rgba(8,22,38,0.45),rgba(10,15,28,0.72)), url('assets/theme-cyber.jpg') center/cover", unlockCheck: (m) => m.branchDone.perspective },
+        { id: 'inkpaper',     kind: 'theme', name: 'Бумага и тушь',         cost: 220, reqText: 'Или держи серию от 7 дней подряд',         previewCss: "linear-gradient(145deg,rgba(247,245,240,0.45),rgba(226,232,240,0.55)), url('assets/theme-inkpaper.jpg') center/cover", lightText: false, unlockCheck: (_, p) => (p.streak || 0) >= 7 },
+        { id: 'aurora',       kind: 'theme', name: 'Сияние',                cost: 320, reqText: 'Или освой 12+ навыков (800+ очк.)',          previewCss: "linear-gradient(145deg,rgba(10,18,28,0.35),rgba(16,12,28,0.65)), url('assets/theme-aurora.jpg') center/cover", unlockCheck: (m) => m.mastered >= 12 },
+        { id: 'crimson',      kind: 'theme', name: 'Бордовый',              cost: 320, reqText: 'Тёмный рубиновый фон в духе Отваги',       previewCss: 'radial-gradient(circle at 20% 50%,rgba(239,68,68,0.42),transparent 65%), linear-gradient(145deg,#2a0b12,#0c0910)' },
+        { id: 'imperial',     kind: 'theme', name: 'Янтарь',                cost: 380, reqText: 'Матовый золотой фон в духе Усердия',       previewCss: 'radial-gradient(circle at 80% 35%,rgba(251,191,36,0.4),transparent 65%), linear-gradient(145deg,#261c09,#0d0b09)' },
+        { id: 'frame_ring',   kind: 'frame', name: 'Рамка: Кольцо',         cost: 120, reqText: 'Открывается за 120 Строк',                 previewCss: 'radial-gradient(circle at 25% 50%, rgba(56,189,248,0.22), #0b101d)', img: 'assets/frame-ring.png' },
+        { id: 'frame_cyber',  kind: 'frame', name: 'Рамка: Контур',         cost: 220, reqText: 'Или закрой ветку «Голова и анатомия»',     previewCss: 'radial-gradient(circle at 25% 50%, rgba(34,211,238,0.24), #091322)', img: 'assets/frame-cyber.png', unlockCheck: (m) => m.branchDone.anatomy },
+        { id: 'frame_prism',  kind: 'frame', name: 'Рамка: Призма',         cost: 260, reqText: 'Или набей серию комбо от x8',              previewCss: 'radial-gradient(circle at 25% 50%, rgba(192,132,252,0.25), #130c22)', img: 'assets/frame-prism.png', unlockCheck: (_, p) => (p.bestCombo || 0) >= 8 },
+        { id: 'frame_gold',   kind: 'frame', name: 'Рамка: Лавр',           cost: 280, reqText: 'Или освой 15+ навыков (800+ очк.)',          previewCss: 'radial-gradient(circle at 25% 50%, rgba(251,191,36,0.24), #1a1409)', img: 'assets/frame-gold.png', unlockCheck: (m) => m.mastered >= 15 },
+        { id: 'aura_emerald', kind: 'aura',  name: 'Обводка: Изумруд',      cost: 240, reqText: 'Мягкий зелёный контур карточки',           previewCss: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.42), #071310 72%)' },
+        { id: 'aura_gold',    kind: 'aura',  name: 'Обводка: Золото',       cost: 340, reqText: 'Тёплый золотой контур карточки',           previewCss: 'radial-gradient(circle at 50% 50%, rgba(251,191,36,0.46), #151006 72%)' },
+        { id: 'aura_valor',   kind: 'aura',  name: 'Обводка: Алая',         cost: 420, reqText: 'Пульсирующий красный контур карточки',     previewCss: 'radial-gradient(circle at 50% 50%, rgba(239,68,68,0.48), #17080b 72%)' }
       ];
       let activeShopCat = 'all';
       function applyAvatarFrameUI(boxEl, imgEl, frameId) {
@@ -3341,6 +3424,17 @@
         stabHudBtn.innerHTML = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c4-9 8 9 12 0s4-5 6-6"/></svg><span>' + (stab === 0 ? 'Стаб: Выкл' : `Стаб: ${stab}%`) + '</span>';
         stabHudBtn.classList.toggle('active-toggle', stab > 0);
         const ambActive = !!(prefs.soundMaster && prefs.ambientOn);
+        const slpEl = document.getElementById('settings-live-preview');
+        if (slpEl) {
+          slpEl.className = 'settings-live-preview' + (prefs.grid === 'dots' ? ' grid-dots' : prefs.grid === 'lines' ? ' grid-lines' : '');
+          slpEl.style.backgroundColor = prefs.bg || '#0b0e16';
+          const gNames = { dots: 'Точки', lines: 'Клетка', none: 'Чисто' };
+          const bNames = { '#0b0e16': 'Ночь', '#111216': 'Уголь', '#181b22': 'Графит', '#171412': 'Тёплый', '#221f1c': 'Скетчбук' };
+          const l1 = document.getElementById('slp-label'), l2 = document.getElementById('slp-sub'), sp = document.getElementById('slp-path');
+          if (l1) l1.textContent = `${gNames[prefs.grid] || 'Точки'} · ${bNames[prefs.bg] || 'Фон'}`;
+          if (l2) l2.textContent = `${prefs.radius === 'sharp' ? 'Строгие углы' : 'Мягкие углы'} · ${(BRUSH_META[prefs.brush] || BRUSH_META.pencil).label}`;
+          if (sp) sp.setAttribute('stroke-width', String((3.2 * (prefs.thickness || 1)).toFixed(1)));
+        }
         ambientMenuBtn.style.borderColor = ambActive ? 'rgba(var(--accent-rgb), 0.55)' : '';
         ambientMenuBtn.style.color = ambActive ? 'var(--accent)' : '';
         ambientHudBtn.classList.toggle('active-toggle', ambActive);
@@ -3659,32 +3753,32 @@
       ];
       const BOSS_DEFS = [
         {
-          id: 'line_king', name: 'КОРОЛЬ ЛИНИЙ', title: 'Архитектор разлома', hp: 1000,
-          sub: '3 фазы · 1000 HP · Бей без дрожи и замедлений',
+          id: 'line_king', name: 'КЕРН', title: 'Линии и память', hp: 1000, img: 'assets/boss-kern.png',
+          sub: '3 фазы · 1000 HP · прямые линии, память и дуга',
           phases: [
-            { ex: 'strike', t: 6, label: 'Удар разлома' },
-            { ex: 'ghost', t: 7, label: 'Слепая память (0.9с!)', ghostMs: 900 },
-            { ex: 'gesture', t: 8, label: 'Резонансная S-кривая' }
+            { ex: 'strike', t: 6, label: 'Прямой удар' },
+            { ex: 'ghost', t: 7, label: 'Дуга по памяти (0.9с)', ghostMs: 900 },
+            { ex: 'gesture', t: 8, label: 'S-кривая' }
           ]
         },
         {
-          id: 'persp_titan', name: 'ТИТАН ПЕРСПЕКТИВЫ', title: 'Страж горизонтов', hp: 1200,
-          sub: '4 фазы · 1200 HP · Чистые углы и 3D-замыкание',
+          id: 'persp_titan', name: 'БАСТИОН', title: 'Эллипс и 3D', hp: 1200, img: 'assets/boss-bastion.png',
+          sub: '4 фазы · 1200 HP · эллипсы, горизонт и 3D-бокс',
           phases: [
-            { ex: 'ellipse', t: 9, label: 'Врата эллипса' },
-            { ex: 'vanishing', t: 9, label: 'Луч в бездну' },
-            { ex: 'thirds3d', t: 13, label: 'Деление пространства' },
-            { ex: 'box3d', t: 15, label: 'Цитадель 3D-бокса' }
+            { ex: 'ellipse', t: 9, label: 'Эллипс' },
+            { ex: 'vanishing', t: 9, label: 'Точка схода' },
+            { ex: 'thirds3d', t: 13, label: 'Деление на 3' },
+            { ex: 'box3d', t: 15, label: '3D-бокс' }
           ]
         },
         {
-          id: 'form_reaper', name: 'ЖНЕЦ ФОРМЫ', title: 'Фантом анатомии', hp: 1350,
-          sub: '4 фазы · 1350 HP · Ритм, ракурс и живой силуэт',
+          id: 'form_reaper', name: 'МАНЕКЕН', title: 'Анатомия и силуэт', hp: 1350, img: 'assets/boss-maneken.png',
+          sub: '4 фазы · 1350 HP · поза, голова, торс и зеркало',
           phases: [
-            { ex: 'pose', t: 9, label: 'Ось импульса' },
-            { ex: 'loomis', t: 10, label: 'Череп в ракурсе' },
-            { ex: 'ribcage3d', t: 14, label: 'Панцирь рёбер' },
-            { ex: 'symmetry', t: 11, label: 'Зеркальная печать' }
+            { ex: 'pose', t: 9, label: 'Линия действия' },
+            { ex: 'loomis', t: 10, label: 'Голова Loomis' },
+            { ex: 'ribcage3d', t: 14, label: 'Торс 3D' },
+            { ex: 'symmetry', t: 11, label: 'Зеркало' }
           ]
         }
       ];
@@ -4021,7 +4115,7 @@
               const slain = rec && rec.wins > 0;
               if (slain) slainCnt++;
               return `<div class="trophy-card ${slain ? 'slain' : ''}">
-                <img src="assets/ranked-boss.png" alt="" />
+                <img src="${b.img || 'assets/ranked-boss.png'}" alt="${b.name}" />
                 <strong>${b.name}</strong>
                 <span>${b.title} · ${b.phases.length} фазы · ${b.hp} HP</span>
                 <span class="trophy-badge">${slain ? `Повержен ×${rec.wins} · рек. ${toPts(rec.bestScore)}` : 'Не встречен'}</span>
@@ -4996,12 +5090,14 @@
 
       // Custom MP3 soundtrack player (easy to extend with new tracks in the future)
       const MUSIC_TRACKS = [
-        { id: 'calm', name: 'Midnight Ledger', label: 'Спокойная', src: 'assets/Midnight_Ledger.mp3', gain: 0.9 },
-        { id: 'rock', name: 'Cold Steel Siege', label: 'Бодрый рок', src: 'assets/Cold_Steel_Siege.mp3', gain: 0.72 }
+        { id: 'calm',   name: 'Midnight Ledger',  label: 'Спокойная',  src: 'assets/Midnight_Ledger.mp3',  gain: 0.9 },
+        { id: 'rock',   name: 'Cold Steel Siege', label: 'Бодрый рок', src: 'assets/Cold_Steel_Siege.mp3', gain: 0.72 },
+        { id: 'carbon', name: 'Carbon Sight',     label: 'Драйв',      src: 'assets/Carbon_Sight.mp3',     gain: 0.78 }
       ];
       let bgAudioEl = null, bgAudioTrackId = '', bgFadeTimer = null;
       function normalizeAmbientMode(m) {
         if (m === 'rock' || m === 'active') return 'rock';
+        if (m === 'carbon') return 'carbon';
         if (m === 'rain') return 'rain';
         return 'calm';
       }
@@ -6997,7 +7093,7 @@
               : `Лига Усердия: ${newInfo.name} · Свежесть: ${Math.round(fresh.mul * 100)}%`;
           } else if (rankedState.isBoss && rankedState.bossDef) {
             bannerCls = 'valor';
-            bannerImg = 'assets/ranked-boss.png';
+            bannerImg = rankedState.bossDef.img || 'assets/ranked-boss.png';
             rd.valSinceBoss = 0;
             const prevV = getLeagueProgress(rd.vr || 0, VALOR_TIERS);
             if (rankedState.bossVictory) {
@@ -7249,6 +7345,8 @@
             rankedState.bossHearts = 3;
             rankedState.bossVictory = false;
             if (bossBarCard) bossBarCard.style.display = 'flex';
+            const bhi = document.getElementById('boss-hud-ico'); if (bhi) bhi.src = rankedState.bossDef.img || 'assets/ranked-boss.png';
+            const bis = document.getElementById('boss-intro-skull'); if (bis) bis.src = rankedState.bossDef.img || 'assets/ranked-boss.png';
             updateBossHUD();
             if (bossIntroOverlay) {
               bossIntroKicker.textContent = rolledRare ? '☠ ВНЕЗАПНЫЙ БОСС-РАУНД!' : '☠ БОСС-ИСПЫТАНИЕ ОТВАГИ';
@@ -7337,6 +7435,45 @@
           ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
           ctx.strokeStyle = `rgb(${r},${g},110)`; ctx.lineWidth = (2.2 + p1.p * 4.4) * mul; ctx.stroke();
         }
+      }
+
+      function drawStepGuideLine(pts, stepIdx, totalSteps, alphaMul = 0.78) {
+        if (!pts || pts.length < 2) return;
+        const pA = pts[0], pB = pts[pts.length - 1];
+        ctx.save();
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = `rgba(${accentRgb}, ${Math.max(0.42, alphaMul).toFixed(2)})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Direction arrow at midpoint
+        const midI = Math.floor(pts.length / 2);
+        const q0 = pts[Math.max(0, midI - 1)], q1 = pts[Math.min(pts.length - 1, midI + 1)];
+        const ang = Math.atan2(q1.y - q0.y, q1.x - q0.x);
+        ctx.fillStyle = accentHex;
+        ctx.beginPath();
+        ctx.moveTo(pts[midI].x + Math.cos(ang) * 7.5, pts[midI].y + Math.sin(ang) * 7.5);
+        ctx.lineTo(pts[midI].x + Math.cos(ang + 2.48) * 6.5, pts[midI].y + Math.sin(ang + 2.48) * 6.5);
+        ctx.lineTo(pts[midI].x + Math.cos(ang - 2.48) * 6.5, pts[midI].y + Math.sin(ang - 2.48) * 6.5);
+        ctx.closePath(); ctx.fill();
+        // Start (A) & End (B) dots + flip-safe labels
+        [pA, pB].forEach((pt, idx) => {
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, idx === 0 ? 10.5 : 9.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${accentRgb}, ${idx === 0 ? 0.22 : 0.14})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.8, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 0 ? accentHex : '#f8fafc'; ctx.fill();
+          ctx.save();
+          ctx.translate(pt.x, pt.y - 13);
+          if (canvasFlipped) ctx.scale(-1, 1);
+          ctx.font = '800 10.5px Inter, system-ui, sans-serif';
+          ctx.fillStyle = idx === 0 ? accentHex : '#e2e8f0';
+          ctx.textAlign = 'center';
+          ctx.fillText(idx === 0 ? `А (${stepIdx + 1}/${totalSteps})` : 'Б', 0, 0);
+          ctx.restore();
+        });
+        ctx.restore();
       }
 
       function render() {
@@ -7549,10 +7686,15 @@
                 ctx.stroke(); ctx.setLineDash([]);
                 c.mids.forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2); ctx.fillStyle = `rgba(${accentRgb}, ${(0.72 * gAlpha).toFixed(2)})`; ctx.fill(); });
               }
-              if (c.type === 'thirds3d' && gAlpha > 0.25 && !evaluationState) {
-                ctx.setLineDash([4, 6]); ctx.strokeStyle = `rgba(${accentRgb}, ${(0.2 * gAlpha).toFixed(2)})`; ctx.lineWidth = 1.5;
-                c.lines.forEach(ln => { ctx.beginPath(); ctx.moveTo(ln[0].x, ln[0].y); ctx.lineTo(ln[ln.length - 1].x, ln[ln.length - 1].y); ctx.stroke(); });
+              if (c.type === 'thirds3d' && !evaluationState) {
+                const sIdx = multiStrokes.length;
+                c.lines.forEach((ln, li) => {
+                  if (li === sIdx) return;
+                  ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)'; ctx.lineWidth = 1.4;
+                  ctx.beginPath(); ctx.moveTo(ln[0].x, ln[0].y); ctx.lineTo(ln[ln.length - 1].x, ln[ln.length - 1].y); ctx.stroke();
+                });
                 ctx.setLineDash([]);
+                if (sIdx < c.lines.length) drawStepGuideLine(c.lines[sIdx], sIdx, c.lines.length, gAlpha);
               }
               if (evaluationState) {
                 ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.75)`; ctx.lineWidth = 2.2;
@@ -7613,12 +7755,26 @@
               ctx.beginPath(); ctx.moveTo(c.c1.x, c.c1.y); ctx.lineTo(c.c2.x, c.c2.y); ctx.stroke();
               ctx.setLineDash([]);
               [c.b1, c.b2].forEach((bx, idx) => {
-                ctx.strokeStyle = multiStrokes.length === idx ? `rgba(${accentRgb}, 0.7)` : 'rgba(148, 163, 184, 0.35)';
-                ctx.lineWidth = multiStrokes.length === idx ? 2.2 : 1.5;
+                const active = !evaluationState && multiStrokes.length === idx;
+                ctx.strokeStyle = active ? `rgba(${accentRgb}, 0.85)` : 'rgba(148, 163, 184, 0.34)';
+                ctx.lineWidth = active ? 2.4 : 1.5;
                 ctx.beginPath(); ctx.moveTo(bx.quad[0].x, bx.quad[0].y);
                 for (let i = 1; i < 4; i++) ctx.lineTo(bx.quad[i].x, bx.quad[i].y);
                 ctx.closePath(); ctx.stroke();
+                if (active) {
+                  ctx.save();
+                  ctx.translate((bx.quad[0].x + bx.quad[1].x) / 2, Math.min(bx.quad[0].y, bx.quad[1].y) - 10);
+                  if (canvasFlipped) ctx.scale(-1, 1);
+                  ctx.font = '800 10.5px Inter, system-ui, sans-serif';
+                  ctx.fillStyle = accentHex; ctx.textAlign = 'center';
+                  ctx.fillText(`Овал ${idx + 1}/4`, 0, 0);
+                  ctx.restore();
+                }
               });
+              if (!evaluationState && multiStrokes.length >= 2 && multiStrokes.length < 4) {
+                const rail = multiStrokes.length === 2 ? c.rail1 : c.rail2;
+                drawStepGuideLine([rail.p1, rail.p2], multiStrokes.length, 4, gAlpha);
+              }
               if (evaluationState) {
                 ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.75)`; ctx.lineWidth = 2;
                 [c.b1.pts, c.b2.pts].forEach(pts => { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); });
@@ -7745,12 +7901,7 @@
               [c.shL, c.shR, c.pit].forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(226,232,240,0.55)'; ctx.fill(); });
               const stepIdx = multiStrokes.length;
               if (!evaluationState && stepIdx < c.arcs.length) {
-                const arc = c.arcs[stepIdx];
-                if (roundIndex < 2 && gAlpha > 0.25) {
-                  ctx.setLineDash([4, 6]); ctx.strokeStyle = `rgba(${accentRgb}, ${(0.22 * gAlpha).toFixed(2)})`; ctx.lineWidth = 1.6;
-                  ctx.beginPath(); ctx.moveTo(arc[0].x, arc[0].y); for (let i = 1; i < arc.length; i++) ctx.lineTo(arc[i].x, arc[i].y); ctx.stroke(); ctx.setLineDash([]);
-                }
-                [arc[0], arc[arc.length - 1]].forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.6, 0, Math.PI * 2); ctx.fillStyle = accentHex; ctx.fill(); });
+                drawStepGuideLine(c.arcs[stepIdx], stepIdx, c.arcs.length, gAlpha);
               }
               if (evaluationState) {
                 ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.8)`; ctx.lineWidth = 2.2;
@@ -7766,12 +7917,7 @@
               ctx.beginPath(); ctx.arc(c.wrist.x, c.wrist.y, 4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(226,232,240,0.5)'; ctx.fill();
               const stepIdx = multiStrokes.length;
               if (!evaluationState && stepIdx < c.arcs.length) {
-                const arc = c.arcs[stepIdx];
-                if (roundIndex < 2 && gAlpha > 0.25) {
-                  ctx.setLineDash([4, 6]); ctx.strokeStyle = `rgba(${accentRgb}, ${(0.22 * gAlpha).toFixed(2)})`; ctx.lineWidth = 1.6;
-                  ctx.beginPath(); ctx.moveTo(arc[0].x, arc[0].y); for (let i = 1; i < arc.length; i++) ctx.lineTo(arc[i].x, arc[i].y); ctx.stroke(); ctx.setLineDash([]);
-                }
-                [arc[0], arc[arc.length - 1]].forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = accentHex; ctx.fill(); });
+                drawStepGuideLine(c.arcs[stepIdx], stepIdx, c.arcs.length, gAlpha);
               }
               if (evaluationState) {
                 ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.8)`; ctx.lineWidth = 2.2;
