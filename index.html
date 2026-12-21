@@ -970,6 +970,14 @@
     }
     .ghost-timer { width: 72px; height: 6px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; display: none; }
     .ghost-timer-fill { height: 100%; width: 100%; background: var(--accent); border-radius: 999px; }
+    .retry-angle-btn {
+      pointer-events: auto; display: none; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.52); color: #fde68a;
+      transition: transform 0.16s var(--ease-spring), background 0.16s;
+    }
+    .retry-angle-btn:hover { background: rgba(251, 191, 36, 0.28); transform: scale(1.04); }
+    .retry-angle-btn.visible { display: inline-flex; }
 
     /* ================= MODALS ================= */
     .modal-backdrop {
@@ -2011,7 +2019,7 @@
         <div class="view-nav" role="tablist" aria-label="Разделы StrokeLab">
           <div class="nav-glider" id="nav-glider" aria-hidden="true"></div>
           <button class="view-tab active" id="nav-home" data-view="home">Обзор</button>
-          <button class="view-tab" id="nav-exercises" data-view="exercises">Упражнения (28)</button>
+          <button class="view-tab" id="nav-exercises" data-view="exercises">Упражнения (33)</button>
           <button class="view-tab" id="nav-ranked" data-view="ranked">⚔ Рейтинг</button>
           <button class="view-tab" id="nav-mastery" data-view="mastery">Карта навыков</button>
           <button class="view-tab" id="nav-shop" data-view="shop">Лавка</button>
@@ -2163,7 +2171,7 @@
         <!-- RIGHT: EXERCISE SELECTOR -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Упражнения (28)</span>
+            <span class="card-title">Упражнения (33)</span>
             <button class="filter-btn" id="open-full-catalog-btn">Все →</button>
           </div>
           <div class="filter-pills" id="filter-pills">
@@ -2189,7 +2197,7 @@
             <input type="text" class="text-input" id="ex-search-input" placeholder="Поиск упражнения..." style="width:230px;padding:8px 12px;" />
           </div>
           <div class="filter-pills" id="catalog-filter-pills">
-            <button class="filter-btn active" data-cat-full="all">Все (28)</button>
+            <button class="filter-btn active" data-cat-full="all">Все (33)</button>
             <button class="filter-btn" data-cat-full="anatomy"><img class="cat-ico" src="assets/cat-anatomy.png" alt="" /><span>Анатомия</span></button>
             <button class="filter-btn" data-cat-full="lines"><img class="cat-ico" src="assets/cat-lines.png" alt="" /><span>Линии и раш</span></button>
             <button class="filter-btn" data-cat-full="hatching"><img class="cat-ico" src="assets/cat-hatching.png" alt="" /><span>Штрихи</span></button>
@@ -2355,7 +2363,7 @@
               <div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                   <h2 style="margin:0;font-size:20px;font-weight:800;" id="mastery-tier-title">Ранг: Ученик</h2>
-                  <span class="pill-tag" id="mastery-count-pill">Освоено 0 / 28</span>
+                  <span class="pill-tag" id="mastery-count-pill">Освоено 0 / 33</span>
                 </div>
                 <span style="font-size:12px;color:var(--muted);" id="mastery-tier-sub">Закрепляй навыки (15+ раундов, от 800 ср. очк.), чтобы открывать новые ранги.</span>
               </div>
@@ -2539,6 +2547,7 @@
   <!-- Prompt Banner -->
   <div class="prompt-banner" id="prompt-banner">
     <span id="prompt-text">Соедини две точки одним движением</span>
+    <button type="button" class="retry-angle-btn" id="retry-angle-btn" title="Повторить этот же ракурс (R)">↺ Повторить (R)</button>
     <div class="ghost-timer" id="ghost-timer"><div class="ghost-timer-fill" id="ghost-timer-fill"></div></div>
   </div>
 
@@ -3201,6 +3210,8 @@
         { id: 'linerush', cat: 'lines', tag: 'Раш 30с', name: 'Line Rush (30с)', desc: 'На скорость: соединяй появляющиеся пары точек 30 секунд подряд.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="7" y1="24" x2="21" y2="9" stroke="rgba(255,255,255,0.38)" stroke-width="1.7" stroke-linecap="round"/><line x1="22" y1="25" x2="39" y2="12" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/><circle cx="22" cy="25" r="2.7" fill="var(--accent)"/><circle cx="39" cy="12" r="2.7" fill="var(--accent)"/></svg>` },
         { id: 'circlerush', cat: 'lines', tag: 'Раш 30с', name: 'Circle Rush (30с)', desc: 'На скорость: обводи и замыкай круги разного размера 30 секунд.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><circle cx="15" cy="18" r="7" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="30" cy="16" r="9.5" stroke="var(--accent)" stroke-width="2.2"/><circle cx="30" cy="6.5" r="2.3" fill="var(--accent)"/></svg>` },
         { id: 'comborush', cat: 'lines', tag: 'Раш 60с', name: 'Combo Rush (60с)', desc: 'Микс на скорость: линии, круги и кривые ритма 60 секунд подряд.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="6" y1="25" x2="17" y2="9" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="17" r="6" stroke="var(--accent)" stroke-width="2"/><path d="M32 25 C31 15, 40 19, 39 9" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/></svg>` },
+        { id: 'hyper_lines', cat: 'lines', tag: 'Сверх-Раш 45с', name: 'Сверх-Раш: Линии', desc: 'Поток простых прямых без пауз: максимум точных ударов за 45 секунд!', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="7" y1="10" x2="33" y2="10" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round"/><line x1="11" y1="17" x2="39" y2="17" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="7" y1="24" x2="31" y2="24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/></svg>` },
+        { id: 'hyper_circles', cat: 'lines', tag: 'Сверх-Раш 45с', name: 'Сверх-Раш: Круги', desc: 'Круги разных размеров сыплются подряд — замыкай на максимум за 45 секунд!', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><circle cx="15" cy="17" r="7" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><circle cx="29" cy="17" r="9.5" stroke="var(--accent)" stroke-width="2.2"/><circle cx="35" cy="11" r="3" stroke="var(--accent)" stroke-width="1.5" stroke-opacity="0.7"/></svg>` },
         { id: 'hatch', cat: 'hatching', tag: 'Штрихи', name: 'Parallel Hatching', desc: '3 параллельных штриха с ровным углом и шагом.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="10" y1="26" x2="22" y2="8" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><line x1="17" y1="26" x2="29" y2="8" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/><line x1="24" y1="26" x2="36" y2="8" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/></svg>` },
         { id: 'crosshatch', cat: 'hatching', tag: 'Штрихи', name: 'Cross-Hatching', desc: 'Наложи 3 перекрёстных штриха под углом 45–60°.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="12" y1="26" x2="24" y2="8" stroke="rgba(255,255,255,0.35)" stroke-width="1.7"/><line x1="19" y1="26" x2="31" y2="8" stroke="rgba(255,255,255,0.35)" stroke-width="1.7"/><line x1="9" y1="12" x2="35" y2="20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="18" x2="37" y2="26" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>` },
         { id: 'contour', cat: 'hatching', tag: 'Штрихи', name: 'Contour Wrapping', desc: '3 изогнутые дуги обхвата по объёму цилиндра.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="11" y1="8" x2="35" y2="8" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><line x1="11" y1="26" x2="35" y2="26" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><path d="M15 8 Q20 17 15 26" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/><path d="M23 8 Q28 17 23 26" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/><path d="M31 8 Q36 17 31 26" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/></svg>` },
@@ -3211,7 +3222,10 @@
         { id: 'midpoint', cat: 'perspective', tag: 'Перспектива', name: 'Perspective Half', desc: 'Найди перспективную середину плоскости на глаз.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><polygon points="10,7 36,11 36,23 10,27" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/><line x1="25" y1="9" x2="25" y2="25" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg>` },
         { id: 'thirds3d', cat: 'perspective', tag: 'Перспектива', name: 'Деление на 3 в перспективе', desc: 'Раздели трапецию двумя линиями ровно на 3 части с учётом сокращения.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><polygon points="8,7 38,11 38,23 8,27" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/><line x1="20" y1="8.6" x2="20" y2="25.4" stroke="var(--accent)" stroke-width="2"/><line x1="30" y1="10" x2="30" y2="24" stroke="var(--accent)" stroke-width="2"/></svg>` },
         { id: 'ring3d', cat: 'perspective', tag: '3D-объём', name: 'Сечение формы 3D', desc: 'Впиши обхватывающий эллипс-сечение под углом перспективной формы.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="7" y1="9" x2="39" y2="11" stroke="rgba(255,255,255,0.42)" stroke-width="1.6"/><line x1="7" y1="25" x2="39" y2="23" stroke="rgba(255,255,255,0.42)" stroke-width="1.6"/><ellipse cx="23" cy="17" rx="5" ry="7.8" stroke="var(--accent)" stroke-width="2.2"/></svg>` },
-        { id: 'box3d', cat: 'perspective', tag: 'Перспектива', name: '3D-бокс в перспективе', desc: 'Ракурсы сверху и снизу: построй 3 дальних ребра бокса в сокращении.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><path d="M12 13 L23 19 L34 13 M23 19 L23 29 L12 23 L12 13 M23 29 L34 23 L34 13" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13 L23 7 L34 13" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>` }
+        { id: 'box3d', cat: 'perspective', tag: 'Перспектива', name: '3D-бокс в перспективе', desc: 'Ракурсы сверху и снизу: построй 3 дальних ребра бокса в сокращении.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><path d="M12 13 L23 19 L34 13 M23 19 L23 29 L12 23 L12 13 M23 29 L34 23 L34 13" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13 L23 7 L34 13" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>` },
+        { id: 'poles3d', cat: 'perspective', tag: 'Перспектива', name: 'Ритм столбов 3D', desc: 'Даны 2 столба и горизонт — поставь 3-й с учётом перспективного сокращения.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><line x1="5" y1="16" x2="41" y2="16" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="9" y1="7" x2="9" y2="27" stroke="rgba(255,255,255,0.5)" stroke-width="2"/><line x1="21" y1="10" x2="21" y2="24" stroke="rgba(255,255,255,0.5)" stroke-width="2"/><line x1="30" y1="12" x2="30" y2="22" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/></svg>` },
+        { id: 'drapery', cat: 'hatching', tag: 'Тон / Ритм', name: 'Складка и драпировка', desc: 'Плавная S-складка ткани: лёгкий вход, плотный нажим в тени, мягкий выход.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><path d="M8 24 C16 6, 30 28, 38 10" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><path d="M12 27 C19 13, 30 29, 36 16" stroke="rgba(255,255,255,0.32)" stroke-width="1.3" stroke-linecap="round"/></svg>` },
+        { id: 'sphere_tone', cat: 'hatching', tag: 'Объём / Тон', name: 'Сфера в объёме (3 дуги)', desc: 'Свет, полутон и тень: проведи 3 дуги обхвата по шару с разным нажимом.', thumb: `<svg width="46" height="34" viewBox="0 0 46 34" fill="none"><circle cx="23" cy="17" r="10.5" stroke="rgba(255,255,255,0.42)" stroke-width="1.6"/><path d="M18 9 Q24 17 18 25" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.55" stroke-linecap="round"/><path d="M23 7.5 Q29 17 23 26.5" stroke="var(--accent)" stroke-width="2.2" stroke-opacity="0.82" stroke-linecap="round"/><path d="M28 9.5 Q33 17 28 24.5" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/></svg>` }
       ];
 
       // Preferences
@@ -3468,7 +3482,7 @@
       let currentStroke = [], multiStrokes = [], freeStrokes = [];
       let currentChallenge = null, evaluationState = null, advanceTimer = null, ghostAnimId = null, scoreAnimId = null, rushTimerId = null, rushEndAt = 0;
       let particles = [], ripples = [], floatingPops = [], rushFades = [], needsRender = false, renderScheduled = false;
-      function isRushMode() { return mode === 'linerush' || mode === 'circlerush' || mode === 'comborush'; }
+      function isRushMode() { return mode === 'linerush' || mode === 'circlerush' || mode === 'comborush' || mode === 'hyper_lines' || mode === 'hyper_circles'; }
 
       function scheduleRender() {
         needsRender = true;
@@ -3505,11 +3519,14 @@
       EXERCISES.forEach(e => { MODE_NAMES[e.id] = e.name; });
 
       // ================= RANKED SYSTEM: DILIGENCE, VALOR & 3 BOSSES =================
-      const RANKED_KEY = 'strokelab_ranked_v1';
-      const WEEKLY_CUT_KEY = 'strokelab_weekly_cut_v1';
-      const SUPABASE_CFG_KEY = 'strokelab_sb_cfg_v1';
-      // Опционально впиши сюда URL и anon key своего Supabase-проекта (см. supabase-setup.sql)
-      const SUPABASE_CONFIG = { url: '', anonKey: '' };
+      const RANKED_KEY = 'https://hhjolhattxxmzduoglsa.supabase.co';
+      const WEEKLY_CUT_KEY = 'sb_publishable_D47S5vA4icaAnziHeLA5ZQ_zv-Hl16A';
+      const SUPABASE_CFG_KEY = 'sb_publishable_D47S5vA4icaAnziHeLA5ZQ_zv-Hl16A';
+      // Предзаполненный Supabase (публичный anon/publishable ключ — безопасен с RLS)
+      const SUPABASE_CONFIG = {
+        url: 'https://hhjolhattxxmzduoglsa.supabase.co',
+        anonKey: 'sb_publishable_D47S5vA4icaAnziHeLA5ZQ_zv-Hl16A'
+      };
       let activeLbTab = 'local';
 
       function cleanSbUrl(raw) {
@@ -3639,11 +3656,14 @@
               </div>`;
             }).join('');
           }
-          const cfgBtn = document.createElement('button');
-          cfgBtn.type = 'button'; cfgBtn.className = 'filter-btn'; cfgBtn.style.marginTop = '4px';
-          cfgBtn.textContent = '⚙ Изменить подключение Supabase';
-          cfgBtn.addEventListener('click', openSupabaseModal);
-          panel.appendChild(cfgBtn);
+          const isPreconfigured = !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+          if (!isPreconfigured) {
+            const cfgBtn = document.createElement('button');
+            cfgBtn.type = 'button'; cfgBtn.className = 'filter-btn'; cfgBtn.style.marginTop = '4px';
+            cfgBtn.textContent = '⚙ Изменить подключение Supabase';
+            cfgBtn.addEventListener('click', openSupabaseModal);
+            panel.appendChild(cfgBtn);
+          }
         } catch (err) {
           panel.innerHTML = `<div class="top-row" style="flex-direction:column;align-items:flex-start;gap:6px;color:var(--bad);line-height:1.4;">
             <span>Ошибка связи с Supabase: ${String(err.message || '').replace(/</g, '&lt;').slice(0, 140)}</span>
@@ -4197,9 +4217,9 @@
         { name: 'Мастер штриха', minSkills: 22, minSessions: 100, minDays: 35, minBranches: 3, img: 'assets/tier-5.png', rarity: 'ЛЕГЕНДАРНЫЙ РАНГ', c1: '#fbbf24', c2: '#e879f9', glow: 'rgba(251,191,36,0.52)', raysOp: '0.96', sparks: 60, inkBonus: 800, tagline: '100 сессий и 35 дней работы. Рука, перспектива и анатомия поставлены.' }
       ];
       const SKILL_BRANCHES = [
-        { id: 'lines', icon: 'assets/cat-lines.png', title: 'Уверенная линия', desc: 'Чистый штрих одним движением, ритм, нажим и скорость', ids: ['strike', 'ghost', 'gesture', 'taper', 'linerush', 'circlerush', 'comborush'] },
-        { id: 'hatching', icon: 'assets/cat-hatching.png', title: 'Глазомер, тон и штрих', desc: 'Перенос углов, шаг штриховки, обхват объёма и градация тона', ids: ['sight', 'hatch', 'crosshatch', 'contour', 'shading'] },
-        { id: 'perspective', icon: 'assets/cat-perspective.png', title: 'Объём и перспектива', desc: 'Эллипсы в плоскости, трети, сечения, точки схода и 3D-боксы', ids: ['ellipse', 'midpoint', 'thirds3d', 'ring3d', 'vanishing', 'cylinder', 'box3d'] },
+        { id: 'lines', icon: 'assets/cat-lines.png', title: 'Уверенная линия', desc: 'Чистый штрих одним движением, ритм, нажим и сверх-раш', ids: ['strike', 'ghost', 'gesture', 'taper', 'linerush', 'circlerush', 'comborush', 'hyper_lines', 'hyper_circles'] },
+        { id: 'hatching', icon: 'assets/cat-hatching.png', title: 'Глазомер, тон и штрих', desc: 'Перенос углов, шаг штриховки, обхват объёма, складки и тон', ids: ['sight', 'hatch', 'crosshatch', 'contour', 'shading', 'drapery', 'sphere_tone'] },
+        { id: 'perspective', icon: 'assets/cat-perspective.png', title: 'Объём и перспектива', desc: 'Эллипсы в плоскости, трети, ритм столбов, точки схода и 3D-боксы', ids: ['ellipse', 'midpoint', 'thirds3d', 'poles3d', 'ring3d', 'vanishing', 'cylinder', 'box3d'] },
         { id: 'anatomy', icon: 'assets/cat-anatomy.png', title: 'Анатомия и ракурсы', desc: 'Позы, 3D-торс и кисть, симметрия, Лумис и аниме-головы', ids: ['bean', 'pose', 'ribcage3d', 'handblock', 'symmetry', 'loomis', 'head3', 'anime_m', 'anime_f'] }
       ];
       function toPts(v) { return (v === null || v === undefined || isNaN(v)) ? 0 : Math.round(Number(v) * 10); }
@@ -6043,6 +6063,57 @@
         };
       }
 
+      function generatePoles3DChallenge() {
+        const b = getSafeBounds(), cx = b.cx, hy = b.cy - 18 + (Math.random() - 0.5) * 40;
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        const vpX = cx + dir * (b.maxX - b.minX) * (0.48 + Math.random() * 0.14);
+        const topBase = hy - (95 + Math.random() * 35), botBase = hy + (95 + Math.random() * 35);
+        const x1 = cx - dir * (165 + Math.random() * 40);
+        const d1 = Math.abs(vpX - x1);
+        const k = 0.68 + Math.random() * 0.1;
+        const x2 = vpX - dir * (d1 * k);
+        // True perspective equal-spacing via midpoint rule to horizon VP
+        const x3 = vpX - dir * (d1 * k * k);
+        const hAt = (x) => {
+          const t = Math.abs(vpX - x) / d1;
+          return { top: { x, y: hy + (topBase - hy) * t }, bot: { x, y: hy + (botBase - hy) * t } };
+        };
+        const p1 = hAt(x1), p2 = hAt(x2), p3 = hAt(x3);
+        const samples = [];
+        for (let i = 0; i <= 40; i++) { const t = i / 40; samples.push({ x: p3.top.x, y: p3.top.y + (p3.bot.y - p3.top.y) * t }); }
+        return { type: 'poles3d', hy, vp: { x: vpX, y: hy }, p1, p2, p3, samples, pA: p3.top, pB: p3.bot, length: Math.hypot(p3.bot.x - p3.top.x, p3.bot.y - p3.top.y) };
+      }
+
+      function generateDraperyChallenge() {
+        const b = getSafeBounds(), cx = b.cx, cy = b.cy;
+        const span = Math.min(b.maxX - b.minX, 520) * (0.72 + Math.random() * 0.22);
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        const amp = 52 + Math.random() * 36;
+        const p0 = { x: cx - span / 2, y: cy + dir * 24 };
+        const p1 = { x: cx - span * 0.16, y: cy - dir * amp };
+        const p2 = { x: cx + span * 0.16, y: cy + dir * amp };
+        const p3 = { x: cx + span / 2, y: cy - dir * 22 };
+        const samples = sampleCubic(p0, p1, p2, p3, 84);
+        const echo1 = sampleCubic({ x: p0.x, y: p0.y + 28 }, { x: p1.x, y: p1.y + 26 }, { x: p2.x, y: p2.y + 24 }, { x: p3.x, y: p3.y + 28 }, 48);
+        return { type: 'drapery', p0, p1, p2, p3, samples, echo1, length: span * 1.15 };
+      }
+
+      function generateSphereToneChallenge() {
+        const b = getSafeBounds(), R = Math.min(b.maxX - b.minX, b.maxY - b.minY) * 0.22, cx = b.cx, cy = b.cy + 10;
+        const lightLeft = Math.random() > 0.5;
+        const makeMeridian = (frac) => {
+          const pts = [];
+          const sign = lightLeft ? 1 : -1;
+          for (let i = 0; i <= 40; i++) {
+            const ang = -Math.PI * 0.44 + (i / 40) * Math.PI * 0.88;
+            pts.push({ x: cx + sign * Math.cos(ang) * R * frac, y: cy + Math.sin(ang) * R * 0.94 });
+          }
+          return pts;
+        };
+        const arcs = [makeMeridian(-0.34), makeMeridian(0.10), makeMeridian(0.56)];
+        return { type: 'sphere_tone', cx, cy, R, lightLeft, arcs, needed: 3 };
+      }
+
       function generateThirds3DChallenge() {
         const { quad, H, Hinv, size } = generateQuadAndHomography();
         const sampleSeg = (a, pB, n = 45) => {
@@ -6219,7 +6290,7 @@
         return mode === 'benchmark' ? 4 : prefs.rounds;
       }
 
-      const MULTI_TYPES = ['hatch', 'crosshatch', 'contour', 'cylinder', 'head3', 'anime_m', 'anime_f', 'thirds3d', 'box3d', 'ribcage3d', 'handblock', 'shading'];
+      const MULTI_TYPES = ['hatch', 'crosshatch', 'contour', 'cylinder', 'head3', 'anime_m', 'anime_f', 'thirds3d', 'box3d', 'ribcage3d', 'handblock', 'shading', 'sphere_tone'];
 
       function updateRoundPrompt() {
         if (mode === 'free' || !currentChallenge) { promptText.textContent = 'Свободный холст'; return; }
@@ -6242,6 +6313,8 @@
             promptText.textContent = step === 0 ? 'Кисть (1/3): дуга костяшек поверх ладони' : step === 1 ? 'Кисть (2/3): блок четырёх пальцев («варежка»)' : 'Кисть (3/3): дуга большого пальца от запястья';
           } else if (t === 'shading') {
             promptText.textContent = step === 0 ? 'Тон (1/3): Тень — проведи плотный штрих с нажимом' : step === 1 ? 'Тон (2/3): Полутон — средний нажим' : 'Тон (3/3): Свет — лёгкое касание почти без нажима';
+          } else if (t === 'sphere_tone') {
+            promptText.textContent = step === 0 ? 'Сфера (1/3): Свет — лёгкая дуга со стороны света' : step === 1 ? 'Сфера (2/3): Полутон — средняя дуга по центру' : 'Сфера (3/3): Тень — плотная дуга с нажимом в тени';
           } else if (t === 'thirds3d') {
             promptText.textContent = step === 0 ? 'Деление на 3 (1/2): проведи первую линию перспективной трети' : 'Деление на 3 (2/2): проведи вторую линию трети';
           } else if (t === 'box3d') {
@@ -6292,6 +6365,7 @@
       function startRound() {
         clearTimeout(advanceTimer); cancelAnimationFrame(ghostAnimId);
         evaluationState = null; currentStroke = []; multiStrokes = []; searchStroke = null;
+        const _rb = document.getElementById('retry-angle-btn'); if (_rb) _rb.classList.remove('visible');
         feedbackPill.classList.remove('visible');
         syncFreeUI();
 
@@ -6319,7 +6393,9 @@
           t = nextChallengeType();
           if (t === 'strike') { currentChallenge = generateStrikeChallenge(); basePrompt = 'Соедини две точки одним прямым штрихом'; }
           else if (t === 'linerush') { currentChallenge = generateLineRushChallenge(); basePrompt = 'Line Rush: соединяй точки на скорость (30с)'; }
+          else if (t === 'hyper_lines') { currentChallenge = generateLineRushChallenge(); basePrompt = 'Сверх-Раш: Линии (45с) — поток прямых без пауз!'; }
           else if (t === 'circlerush') { currentChallenge = generateCircleRushChallenge(); basePrompt = 'Circle Rush: обводи и замыкай круги от руки (30с)'; }
+          else if (t === 'hyper_circles') { currentChallenge = generateCircleRushChallenge(); basePrompt = 'Сверх-Раш: Круги (45с) — замыкай подряд на максимум!'; }
           else if (t === 'comborush') { currentChallenge = generateComboRushSubTarget(); basePrompt = 'Combo Rush (60с): микс линий, кругов и дуг на скорость'; }
           else if (t === 'ghost') { currentChallenge = generateGhostChallenge(); basePrompt = 'Запомни дугу и повтори по памяти'; ghostTimer.style.display = 'block'; runGhostTimer(); }
           else if (t === 'gesture') { currentChallenge = generateGestureChallenge(); basePrompt = 'Проведи S-кривую одним плавным движением'; }
@@ -6332,6 +6408,9 @@
           else if (t === 'anime_m') { currentChallenge = generateAnimeHeadChallenge(false); }
           else if (t === 'anime_f') { currentChallenge = generateAnimeHeadChallenge(true); }
           else if (t === 'box3d') { currentChallenge = generateBox3DChallenge(); }
+          else if (t === 'poles3d') { currentChallenge = generatePoles3DChallenge(); basePrompt = 'Поставь 3-й столб в точном перспективном шаге (вертикально)'; }
+          else if (t === 'drapery') { currentChallenge = generateDraperyChallenge(); basePrompt = 'Складка: лёгкий вход → плотный нажим в тени → мягкий выход'; }
+          else if (t === 'sphere_tone') { currentChallenge = generateSphereToneChallenge(); }
           else if (t === 'ribcage3d') { currentChallenge = generateRibcage3DChallenge(); }
           else if (t === 'handblock') { currentChallenge = generateHandBlockChallenge(); }
           else if (t === 'shading') { currentChallenge = generateShadingChallenge(); }
@@ -6451,23 +6530,27 @@
         }
         const tempo = Math.max(0, Math.min(100, Math.round(speedScore - slowEndPenalty)));
 
-        let pressureScore = 80;
+        let pressureScore = 62;
         if (isPen) {
           const range = pMax - pMin, avgPJitter = pJitter / Math.max(1, pts.length - 1);
-          const rangePts = range >= 0.12 ? Math.min(100, 68 + range * 55) : 58 + range * 80;
+          const rangePts = range >= 0.22 ? Math.min(100, 70 + (range - 0.22) * 58) : (range >= 0.08 ? 48 + ((range - 0.08) / 0.14) * 22 : 34 + range * 140);
           pressureScore = Math.max(0, Math.min(100, Math.round(rangePts - avgPJitter * 180)));
         }
         return { smoothness, tempo, pressureScore, totalLen };
       }
 
       function computeWeightedTotal(acc, smooth, tempo, press, ctrl) {
+        const ct = currentChallenge ? currentChallenge.type : '';
+        const isPressureExercise = ['taper', 'shading', 'drapery', 'sphere_tone'].includes(ct);
         let raw;
-        if (prefs.focus === 'accuracy') raw = acc * 0.48 + ctrl * 0.22 + smooth * 0.14 + tempo * 0.08 + press * 0.08;
+        if (isPressureExercise) raw = press * 0.38 + acc * 0.28 + smooth * 0.14 + ctrl * 0.12 + tempo * 0.08;
+        else if (prefs.focus === 'accuracy') raw = acc * 0.48 + ctrl * 0.22 + smooth * 0.14 + tempo * 0.08 + press * 0.08;
         else if (prefs.focus === 'flow') raw = acc * 0.28 + smooth * 0.26 + tempo * 0.22 + press * 0.14 + ctrl * 0.10;
         else raw = acc * 0.38 + smooth * 0.20 + tempo * 0.16 + press * 0.12 + ctrl * 0.14;
         // Flexible non-linear scale: low accuracy pulls total down honestly, and 800–1000 feels earned
         const accGate = acc < 58 ? Math.max(0.42, 0.42 + (acc / 58) * 0.58) : 1.0;
-        const gated = Math.max(0, Math.min(100, raw * accGate));
+        const pressGate = isPressureExercise && press < 52 ? Math.max(0.68, 0.68 + (press / 52) * 0.32) : 1.0;
+        const gated = Math.max(0, Math.min(100, raw * accGate * pressGate));
         const curved = Math.pow(gated / 100, 1.32) * 100;
         return +(curved).toFixed(1);
       }
@@ -6498,9 +6581,9 @@
           }
           accuracy = Math.round(Math.max(0, 100 - (radialErrSum / pts.length / tol) * 58));
           control = Math.round(Math.min(100, (bins.size / 24) * 108) * 0.65 + Math.max(0, 100 - dist(pts[0], pts[pts.length - 1]) * 0.85) * 0.35);
-        } else if (['ghost', 'gesture', 'pose', 'bean', 'symmetry', 'loomis', 'taper'].includes(currentChallenge.type)) {
+        } else if (['ghost', 'gesture', 'pose', 'bean', 'symmetry', 'loomis', 'taper', 'poles3d', 'drapery'].includes(currentChallenge.type)) {
           const samples = currentChallenge.type === 'symmetry' ? currentChallenge.targetSamples : currentChallenge.type === 'loomis' ? currentChallenge.browArc : currentChallenge.samples;
-          const tol = Math.max(13, currentChallenge.length * 0.05) * strictMul;
+          const tol = Math.max(13, currentChallenge.length * (currentChallenge.type === 'poles3d' ? 0.048 : 0.05)) * strictMul;
           let errSum = 0; const bins = new Set();
           for (const pt of pts) {
             let minD = Infinity, bestIdx = 0;
@@ -6512,16 +6595,20 @@
           accuracy = Math.round(Math.max(0, 100 - (errSum / pts.length / tol) * 52));
           const endDist = Math.min(dist(pts[0], samples[0]) + dist(pts[pts.length-1], samples[samples.length-1]), dist(pts[0], samples[samples.length-1]) + dist(pts[pts.length-1], samples[0])) / 2;
           control = Math.round(Math.min(100, cov * 105) * 0.55 + Math.max(0, 100 - endDist * 1.1) * 0.45);
-          if (currentChallenge.type === 'taper' && pts.length > 8) {
-            if (pts[0].isPen) {
+          if ((currentChallenge.type === 'taper' || currentChallenge.type === 'drapery') && pts.length > 8) {
+            if (pts.some(pt => pt.isPen)) {
               const nP = pts.length, midSlice = pts.slice(Math.floor(nP * 0.33), Math.ceil(nP * 0.67));
               const endSlice = [...pts.slice(0, Math.max(2, Math.floor(nP * 0.2))), ...pts.slice(Math.floor(nP * 0.8))];
               const midAvg = midSlice.reduce((s, p) => s + p.p, 0) / midSlice.length;
               const endAvg = endSlice.reduce((s, p) => s + p.p, 0) / endSlice.length;
-              if (midAvg > endAvg + 0.09) press = Math.min(100, press + 16);
-              else if (midAvg - endAvg < 0.025) press = Math.max(28, press - 24);
+              const dome = midAvg - endAvg;
+              if (dome >= 0.22) press = Math.min(100, Math.round(86 + dome * 28));
+              else if (dome >= 0.10) press = Math.round(62 + ((dome - 0.10) / 0.12) * 24);
+              else if (dome >= 0.03) press = Math.round(38 + ((dome - 0.03) / 0.07) * 24);
+              else press = 24;
             } else {
-              press = Math.min(82, Math.round(62 + smoothness * 0.2));
+              // Honest mouse cap on pressure-focused exercises
+              press = 46;
             }
           }
         } else if (currentChallenge.type === 'ellipse' || currentChallenge.type === 'ring3d') {
@@ -6612,14 +6699,15 @@
             ctrlSum += Math.max(0, Math.min(100, Math.round(100 - Math.min(dist(s[0], rail.p1) + dist(s[s.length-1], rail.p2), dist(s[0], rail.p2) + dist(s[s.length-1], rail.p1)) * 0.6)));
             s.forEach(pt => allScored.push({ ...pt, q: Math.max(0, 1 - pointToSegmentDist(pt, rail.p1, rail.p2) / (tol * 2.2)) }));
           });
-        } else if (['head3', 'anime_m', 'anime_f', 'thirds3d', 'box3d', 'ribcage3d', 'handblock'].includes(currentChallenge.type)) {
+        } else if (['head3', 'anime_m', 'anime_f', 'thirds3d', 'box3d', 'ribcage3d', 'handblock', 'sphere_tone'].includes(currentChallenge.type)) {
           const ct = currentChallenge.type;
           const arcs = ct === 'head3' ? [currentChallenge.centerArc, currentChallenge.browArc, currentChallenge.jawArc]
             : ct === 'thirds3d' ? currentChallenge.lines
             : ct === 'box3d' ? currentChallenge.targetEdges
-            : (ct === 'ribcage3d' || ct === 'handblock') ? currentChallenge.arcs
+            : (ct === 'ribcage3d' || ct === 'handblock' || ct === 'sphere_tone') ? currentChallenge.arcs
             : [currentChallenge.eyeArc, currentChallenge.cheekArc, currentChallenge.jawArc];
           const remaining = ct === 'box3d' ? [arcs[1], arcs[2]] : ct === 'thirds3d' ? [...arcs] : [];
+          const sphereMeans = []; let spherePen = false;
           strokes.forEach((s, idx) => {
             let ref = arcs[idx];
             if ((ct === 'box3d' && idx > 0 || ct === 'thirds3d') && remaining.length > 0) {
@@ -6632,7 +6720,20 @@
               ref = remaining.splice(bestI, 1)[0];
             }
             const { smoothness, tempo, pressureScore } = computeBaseMetrics(s);
-            smoothSum += smoothness; tempoSum += tempo; pressSum += pressureScore;
+            smoothSum += smoothness; tempoSum += tempo;
+            if (ct === 'sphere_tone') {
+              const mp = s.reduce((sm, pt) => sm + (pt.p || 0.5), 0) / s.length;
+              sphereMeans.push(mp);
+              if (s.some(pt => pt.isPen)) {
+                spherePen = true;
+                const tgtP = idx === 0 ? 0.25 : idx === 1 ? 0.52 : 0.80;
+                pressSum += Math.max(18, Math.min(100, Math.round(100 - Math.abs(mp - tgtP) * 150)));
+              } else {
+                pressSum += 46;
+              }
+            } else {
+              pressSum += pressureScore;
+            }
             const tol = 18 * strictMul; let errSum = 0; const bins = new Set();
             s.forEach(pt => {
               let md = Infinity, bi = 0;
@@ -6643,6 +6744,12 @@
             accSum += Math.max(0, Math.min(100, Math.round(100 - (errSum / s.length / tol) * 50)));
             ctrlSum += Math.round(Math.min(100, (bins.size / 12) * 110));
           });
+          if (ct === 'sphere_tone' && spherePen && sphereMeans.length === 3) {
+            if (sphereMeans[0] + 0.08 < sphereMeans[1] && sphereMeans[1] + 0.08 < sphereMeans[2]) pressSum = Math.min(300, pressSum + 24);
+            else var multiDiagReason = 'Нажимай слабее на свету и плотнее к тени';
+          } else if (ct === 'sphere_tone' && !spherePen) {
+            var multiDiagReason = 'Для оценки нажима нужен стилус — мышкой балл ограничен';
+          }
         } else if (currentChallenge.type === 'contour') {
           const slots = currentChallenge.slots;
           strokes.forEach((s, idx) => {
@@ -6679,12 +6786,12 @@
             const meanP = s.reduce((sum, pt) => sum + (pt.p || 0.5), 0) / s.length;
             avgPs.push(meanP);
             if (s[0].isPen) anyPen = true;
-            let pScore = 76;
-            if (s[0].isPen) {
+            let pScore = 46;
+            if (s.some(pt => pt.isPen)) {
               const pDiff = Math.abs(meanP - sl.targetP);
-              pScore = Math.max(20, Math.min(100, Math.round(100 - pDiff * 145)));
+              pScore = Math.max(18, Math.min(100, Math.round(100 - pDiff * 155)));
             } else {
-              pScore = Math.min(82, Math.round(64 + smoothness * 0.18));
+              pScore = 46;
             }
             pressSum += pScore;
             accSum += Math.max(0, Math.min(100, Math.round(100 - deg * (4.2 / strictMul) - Math.max(0, meanD - 8) * 1.3)));
@@ -6697,7 +6804,7 @@
             if (avgPs[0] > avgPs[1] + 0.08 && avgPs[1] > avgPs[2] + 0.08) gradBonus = 10;
             else shadeDiag = 'Нет плавного спада нажима от тени к свету';
           } else if (!anyPen) {
-            shadeDiag = 'Для оценки силы тона нужен стилус — учтена точность линий';
+            shadeDiag = 'Для оценки нажима нужен стилус — мышкой балл ограничен';
           }
           pressSum = Math.min(300, pressSum + gradBonus * 3);
           var multiDiagReason = shadeDiag;
@@ -6919,7 +7026,15 @@
 
         scheduleRender();
 
+        let _canRetryMs = 1200;
+        const retryAngleBtn = document.getElementById('retry-angle-btn');
+        if (retryAngleBtn) {
+          const canRetry = !rankedState.active && !isRushMode() && mode !== 'free' && mode !== 'benchmark' && res.total < 76;
+          retryAngleBtn.classList.toggle('visible', canRetry);
+          if (canRetry) _canRetryMs = 2600;
+        }
         advanceTimer = setTimeout(() => {
+          if (retryAngleBtn) retryAngleBtn.classList.remove('visible');
           if (rankedState.isBoss && rankedState.bossDef) {
             if (rankedState.bossHp <= 0) {
               rankedState.bossVictory = true;
@@ -6937,7 +7052,7 @@
             if (rankedState.isBoss) rankedState.bossVictory = rankedState.bossHp <= Math.round(rankedState.bossMaxHp * 0.12) && rankedState.bossHearts > 0;
             finishSession();
           } else startRound();
-        }, 1200);
+        }, _canRetryMs);
       }
 
       function drawRadar5(vals) {
@@ -7277,7 +7392,7 @@
         const isNewComboRec = maxSessionCombo >= 2 && maxSessionCombo >= (activeRec.bestCombo || 0);
         clearInterval(rushTimerId); rushTimerId = null;
         if (isRushMode()) {
-          const rushSec = mode === 'comborush' ? 60 : 30;
+          const rushSec = mode === 'comborush' ? 60 : (mode === 'hyper_lines' || mode === 'hyper_circles') ? 45 : 30;
           sumComboRow.textContent = `⚡ За ${rushSec}с выполнено: ${sessionResults.length} · Макс. серия: x${maxSessionCombo}`;
         } else {
           sumComboRow.textContent = maxSessionCombo >= 2
@@ -7363,7 +7478,7 @@
           }
         }
         if (isRushMode()) {
-          rushEndAt = performance.now() + (mode === 'comborush' ? 60000 : 30000);
+          rushEndAt = performance.now() + (mode === 'comborush' ? 60000 : (mode === 'hyper_lines' || mode === 'hyper_circles') ? 45000 : 30000);
           rushTimerId = setInterval(() => {
             if (!menuOverlay.classList.contains('hidden')) { clearInterval(rushTimerId); rushTimerId = null; return; }
             const rem = Math.max(0, (rushEndAt - performance.now()) / 1000);
@@ -7811,16 +7926,7 @@
               const stepIdx = multiStrokes.length;
               const arcs = c.type === 'head3' ? [c.centerArc, c.browArc, c.jawArc] : [c.eyeArc, c.cheekArc, c.jawArc];
               if (!evaluationState && stepIdx < arcs.length && arcs[stepIdx].length > 1) {
-                const activeArc = arcs[stepIdx];
-                if (roundIndex < 2 && gAlpha > 0.25) {
-                  ctx.setLineDash([4, 6]); ctx.strokeStyle = `rgba(${accentRgb}, ${(0.20 * gAlpha).toFixed(2)})`; ctx.lineWidth = 1.6;
-                  ctx.beginPath(); ctx.moveTo(activeArc[0].x, activeArc[0].y);
-                  for (let i = 1; i < activeArc.length; i++) ctx.lineTo(activeArc[i].x, activeArc[i].y);
-                  ctx.stroke(); ctx.setLineDash([]);
-                }
-                [activeArc[0], activeArc[activeArc.length - 1]].forEach(pt => {
-                  ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(${accentRgb}, 0.8)`; ctx.fill();
-                });
+                drawStepGuideLine(arcs[stepIdx], stepIdx, arcs.length, gAlpha);
               } else {
                 ctx.beginPath(); ctx.arc(c.chin.x, c.chin.y, 5, 0, Math.PI * 2); ctx.fillStyle = accentHex; ctx.fill();
               }
@@ -7924,6 +8030,52 @@
                 c.arcs.forEach(arc => { ctx.beginPath(); ctx.moveTo(arc[0].x, arc[0].y); for (let i = 1; i < arc.length; i++) ctx.lineTo(arc[i].x, arc[i].y); ctx.stroke(); });
               }
               ctx.restore();
+            } else if (c.type === 'poles3d') {
+              ctx.save(); ctx.lineCap = 'round';
+              ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)'; ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.moveTo(40, c.hy); ctx.lineTo(width - 40, c.hy); ctx.stroke();
+              // Subtle perspective rails from pole 1 to horizon VP
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+              ctx.beginPath(); ctx.moveTo(c.p1.top.x, c.p1.top.y); ctx.lineTo(c.vp.x, c.vp.y); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(c.p1.bot.x, c.p1.bot.y); ctx.lineTo(c.vp.x, c.vp.y); ctx.stroke();
+              ctx.setLineDash([]);
+              // Draw reference poles 1 and 2 clearly
+              ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)'; ctx.lineWidth = 2.8;
+              [c.p1, c.p2].forEach(pl => { ctx.beginPath(); ctx.moveTo(pl.top.x, pl.top.y); ctx.lineTo(pl.bot.x, pl.bot.y); ctx.stroke(); });
+              ctx.beginPath(); ctx.arc(c.vp.x, c.vp.y, 4.2, 0, Math.PI * 2); ctx.fillStyle = `rgba(${accentRgb}, 0.55)`; ctx.fill();
+              if (evaluationState) {
+                ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.88)`; ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.moveTo(c.p3.top.x, c.p3.top.y); ctx.lineTo(c.p3.bot.x, c.p3.bot.y); ctx.stroke();
+              }
+              ctx.restore();
+            } else if (c.type === 'drapery') {
+              ctx.save(); ctx.lineCap = 'round';
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.moveTo(c.echo1[0].x, c.echo1[0].y);
+              for (let i = 1; i < c.echo1.length; i++) ctx.lineTo(c.echo1[i].x, c.echo1[i].y);
+              ctx.stroke();
+              if (!evaluationState) drawStepGuideLine(c.samples, 0, 1, Math.max(0.5, gAlpha));
+              else {
+                ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.85)`; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(c.samples[0].x, c.samples[0].y);
+                for (let i = 1; i < c.samples.length; i++) ctx.lineTo(c.samples[i].x, c.samples[i].y);
+                ctx.stroke();
+              }
+              ctx.restore();
+            } else if (c.type === 'sphere_tone') {
+              ctx.save(); ctx.lineCap = 'round';
+              const lGrad = ctx.createRadialGradient(c.cx + (c.lightLeft ? -c.R * 0.42 : c.R * 0.42), c.cy - c.R * 0.35, c.R * 0.1, c.cx, c.cy, c.R);
+              lGrad.addColorStop(0, 'rgba(248, 250, 252, 0.14)');
+              lGrad.addColorStop(1, 'rgba(15, 23, 42, 0.45)');
+              ctx.beginPath(); ctx.arc(c.cx, c.cy, c.R, 0, Math.PI * 2); ctx.fillStyle = lGrad; ctx.fill();
+              ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)'; ctx.lineWidth = 2; ctx.stroke();
+              const stepIdx = multiStrokes.length;
+              if (!evaluationState && stepIdx < c.arcs.length) drawStepGuideLine(c.arcs[stepIdx], stepIdx, 3, gAlpha);
+              if (evaluationState) {
+                ctx.setLineDash([6, 6]); ctx.strokeStyle = `rgba(${accentRgb}, 0.85)`; ctx.lineWidth = 2.2;
+                c.arcs.forEach(a => { ctx.beginPath(); ctx.moveTo(a[0].x, a[0].y); for (let i = 1; i < a.length; i++) ctx.lineTo(a[i].x, a[i].y); ctx.stroke(); });
+              }
+              ctx.restore();
             } else if (c.type === 'shading') {
               ctx.save(); ctx.translate(c.cx, c.cy); ctx.rotate(c.angle);
               ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)'; ctx.lineWidth = 1.6;
@@ -8007,6 +8159,45 @@
             ctx.fillText(fp.text, fp.x, fp.y);
           }
           ctx.restore();
+        }
+        // On-canvas error pinpoint marker (shows exact spot of biggest deviation after stroke)
+        if (evaluationState && mode !== 'free' && evaluationState.total < 90 && evaluationState.scoredPoints && evaluationState.scoredPoints.length > 2) {
+          let worst = null, minQ = 0.78;
+          for (let i = 0; i < evaluationState.scoredPoints.length; i++) {
+            const sp = evaluationState.scoredPoints[i];
+            if (typeof sp.q === 'number' && sp.q < minQ) { minQ = sp.q; worst = sp; }
+          }
+          if (worst) {
+            const wx = canvasFlipped ? width - worst.x : worst.x;
+            const wy = worst.y;
+            let errLabel = 'здесь ушла линия';
+            if (evaluationState.diagExtra && Math.abs(evaluationState.diagExtra.vpDeg) >= 2) {
+              const dg = Math.round(Math.abs(evaluationState.diagExtra.vpDeg));
+              errLabel = `${evaluationState.diagExtra.vpDeg > 0 ? '+' : '−'}${dg}° мимо`;
+            } else if (evaluationState.control < 68 && currentChallenge && ['strike', 'linerush', 'midpoint'].includes(currentChallenge.type)) {
+              errLabel = 'недоход / перелёт';
+            } else if (currentChallenge && currentChallenge.type === 'poles3d') {
+              errLabel = 'шаг столба сбит';
+            } else if (evaluationState.smoothness < 66) {
+              errLabel = 'дрогнула рука';
+            }
+            ctx.save();
+            ctx.beginPath(); ctx.arc(wx, wy, 13, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.82)'; ctx.lineWidth = 2;
+            ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.arc(wx, wy, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#f87171'; ctx.fill();
+            ctx.font = '800 10.5px Inter, system-ui, sans-serif';
+            const tw = ctx.measureText(errLabel).width + 14;
+            const lx = Math.max(tw / 2 + 12, Math.min(width - tw / 2 - 12, wx));
+            const ly = wy > 140 ? wy - 28 : wy + 28;
+            ctx.fillStyle = 'rgba(15, 10, 14, 0.86)';
+            ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 10, tw, 20, 999); ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.6)'; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = '#fecaca'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(errLabel, lx, ly);
+            ctx.restore();
+          }
         }
       }
 
@@ -8956,6 +9147,23 @@
         });
       });
 
+      const retryAngleBtnEl = document.getElementById('retry-angle-btn');
+      function retrySameAngle() {
+        if (!currentChallenge || rankedState.active || isRushMode() || mode === 'free' || mode === 'benchmark') return;
+        clearTimeout(advanceTimer);
+        evaluationState = null; currentStroke = []; multiStrokes = []; searchStroke = null;
+        feedbackPill.classList.remove('visible');
+        if (retryAngleBtnEl) retryAngleBtnEl.classList.remove('visible');
+        if (currentChallenge.type === 'ghost') {
+          currentChallenge.visibleUntil = performance.now() + currentChallenge.duration;
+          ghostTimer.style.display = 'block'; runGhostTimer();
+        }
+        updateRoundPrompt();
+        playWoodClick(340, 0.045);
+        scheduleRender();
+      }
+      if (retryAngleBtnEl) retryAngleBtnEl.addEventListener('click', retrySameAngle);
+
       window.addEventListener('keydown', (e) => {
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -8963,6 +9171,7 @@
         if (!menuOverlay.classList.contains('hidden')) return;
         if (e.code === 'Space') { e.preventDefault(); clearBtn.click(); }
         else if (e.code === 'KeyH') { e.preventDefault(); flipBtn.click(); }
+        else if (e.code === 'KeyR' && evaluationState && !rankedState.active && !isRushMode()) { e.preventDefault(); retrySameAngle(); }
         else if (e.code === 'KeyB') { e.preventDefault(); brushHudBtn.click(); }
         else if (e.code === 'KeyS') { e.preventDefault(); stabHudBtn.click(); }
         else if (e.code === 'KeyF' && fullscreenBtn) { e.preventDefault(); fullscreenBtn.click(); }
