@@ -826,10 +826,35 @@
       box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.25);
     }
     .ex-body { flex: 1; min-width: 0; }
-    .ex-body-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
-    .ex-tile h4 { margin: 0; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .ex-body-top { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 4px; }
+    .ex-tile h4 { margin: 0; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1.25; }
     .ex-tile p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.38; }
     .ex-badge { font-size: 9px; font-weight: 800; padding: 2.5px 7.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.075); color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; flex-shrink: 0; }
+    .ex-badges { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
+    .ex-pb-pill {
+      font-size: 9px; font-weight: 800; padding: 2.5px 6.5px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .ex-master-check {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      background: rgba(52, 211, 153, 0.2); border: 1px solid rgba(52, 211, 153, 0.55); color: #6ee7b7;
+      flex-shrink: 0;
+    }
+    .ex-tile.is-mastered {
+      border-color: rgba(52, 211, 153, 0.34);
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.06), rgba(255, 255, 255, 0.016));
+    }
+    .ex-tile.is-mastered:hover { border-color: rgba(52, 211, 153, 0.68); }
+    .ex-master-stat {
+      font-size: 11px; font-weight: 700; color: #6ee7b7; margin-left: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    body.theme-inkpaper .ex-tile.is-mastered { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.06); }
+    body.theme-inkpaper .ex-pb-pill { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.38); color: #b45309; }
+    body.theme-inkpaper .ex-master-check { color: #047857; background: rgba(16, 185, 129, 0.16); }
+    body.theme-inkpaper .ex-master-stat { color: #047857; }
 
     /* Buttons */
     .primary-btn {
@@ -906,6 +931,168 @@
     .icon-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
     .icon-btn:active { transform: scale(0.95); }
     .icon-btn.active-toggle { background: var(--accent-soft); border-color: rgba(var(--accent-rgb), 0.55); color: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.18); }
+    #noguide-btn.active-toggle { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.62); color: #fde68a; box-shadow: 0 0 14px rgba(251, 191, 36, 0.24); }
+    #hint-btn.active-toggle { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.58); color: var(--accent); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.22); }
+
+    /* First-time & on-demand compact HUD Mini-Hint Card */
+    .hud-hint-card {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      max-width: min(500px, calc(100vw - 28px)); z-index: 14;
+      display: none; align-items: center; gap: 12px;
+      padding: 10px 12px 10px 11px; border-radius: 16px;
+      background: rgba(13, 19, 32, 0.9);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 22px rgba(var(--accent-rgb), 0.14);
+      pointer-events: auto;
+    }
+    .hud-hint-card.open { display: flex; animation: popHintCard 0.22s var(--ease-spring) both; }
+    body.has-ranked-hud .hud-hint-card { top: 144px; }
+    @keyframes popHintCard {
+      from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.95); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    .hhc-ico {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(var(--accent-rgb), 0.11); border: 1px solid rgba(var(--accent-rgb), 0.28);
+      color: var(--accent);
+    }
+    .hhc-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .hhc-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hhc-badge {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.2); color: var(--accent);
+    }
+    .hhc-key { font-size: 10px; color: var(--muted); }
+    .hhc-text { font-size: 12px; color: #e2e8f0; line-height: 1.38; }
+    .hhc-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .hhc-btn {
+      padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0;
+      transition: background 0.16s, border-color 0.16s;
+      white-space: nowrap;
+    }
+    .hhc-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .hhc-btn.accent { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.5); color: var(--accent); }
+    .hhc-close {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05); color: var(--muted); font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hhc-close:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+    .ghost-replay-btn {
+      display: none; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      background: rgba(var(--accent-rgb), 0.16); border: 1px solid rgba(var(--accent-rgb), 0.45);
+      color: var(--accent); margin-left: 6px;
+      transition: background 0.16s, transform 0.14s var(--ease-spring);
+    }
+    .ghost-replay-btn:hover { background: rgba(var(--accent-rgb), 0.28); }
+    .ghost-replay-btn:active { transform: scale(0.95); }
+    .ghost-replay-btn.visible { display: inline-flex; }
+    body.theme-inkpaper .hud-hint-card { background: rgba(248, 245, 238, 0.96); border-color: rgba(var(--accent-rgb), 0.5); }
+    body.theme-inkpaper .hhc-text { color: #0f172a; }
+    body.theme-inkpaper .hhc-btn { color: #0f172a; border-color: rgba(15, 23, 42, 0.16); background: rgba(15, 23, 42, 0.06); }
+    @media (max-width: 720px) {
+      .hud-hint-card { top: auto; bottom: 72px; padding: 9px 10px; gap: 9px; }
+      .hhc-ico { width: 38px; height: 38px; }
+      .hhc-text { font-size: 11.2px; }
+    }
+
+    /* Top-edge thin neon session progress bar */
+    .hud-session-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(255, 255, 255, 0.06); z-index: 16; pointer-events: none;
+      opacity: 0; transition: opacity 0.22s ease;
+    }
+    .hud-session-bar.visible { opacity: 1; }
+    .hud-session-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.72);
+      transition: width 0.38s var(--ease-out-expo);
+    }
+    .hud-session-bar.is-diligence .hud-session-fill {
+      background: linear-gradient(90deg, #f59e0b, #fde68a);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+    }
+    .hud-session-bar.is-valor .hud-session-fill {
+      background: linear-gradient(90deg, #ef4444, #fb923c);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.78);
+    }
+    .hud-session-bar.is-noguide .hud-session-fill {
+      background: linear-gradient(90deg, #fbbf24, #fde68a, var(--accent));
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+    }
+
+    /* Mini Music Popover */
+    .music-live-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.45);
+      display: inline-block; flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+    .soft-icon-btn.is-playing .music-live-dot,
+    .icon-btn.is-playing .music-live-dot {
+      background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      animation: mpPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes mpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .music-popover {
+      position: fixed; top: 68px; right: 18px; width: 268px; max-width: calc(100vw - 24px);
+      z-index: 65; display: none; flex-direction: column; gap: 10px;
+      padding: 13px; border-radius: 18px;
+      background: rgba(13, 18, 30, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px) saturate(155%); -webkit-backdrop-filter: blur(22px) saturate(155%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 48px rgba(0, 0, 0, 0.56);
+    }
+    .music-popover.open { display: flex; animation: popPopover 0.18s var(--ease-spring) both; }
+    @keyframes popPopover {
+      from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mp-title { font-size: 12px; font-weight: 800; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+    .mp-now { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+    .mp-play-btn {
+      width: 100%; padding: 8px 12px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.14s var(--ease-spring);
+    }
+    .mp-play-btn:hover { background: rgba(255, 255, 255, 0.11); }
+    .mp-play-btn:active { transform: scale(0.97); }
+    .mp-play-btn.active {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(var(--accent-rgb), 0.16));
+      border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0;
+    }
+    .mp-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .mp-track-btn {
+      padding: 7px 9px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035); color: var(--muted);
+      font-size: 11px; font-weight: 700; cursor: pointer; text-align: left;
+      transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.14s var(--ease-spring);
+    }
+    .mp-track-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .mp-track-btn.active {
+      background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.52); color: var(--accent);
+    }
+    .mp-vol-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .mp-vol-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .mp-rain-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: #cbd5e1; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mp-rain-btn {
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--muted);
+    }
+    .mp-rain-btn.active { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); color: var(--accent); }
+    body.theme-inkpaper .music-popover { background: rgba(248, 245, 238, 0.96); border-color: rgba(15, 23, 42, 0.16); color: #0f172a; }
+    body.theme-inkpaper .mp-title, body.theme-inkpaper .mp-play-btn { color: #0f172a; }
+    body.theme-inkpaper .mp-rain-row { color: #334155; border-top-color: rgba(15, 23, 42, 0.1); }
+    body.theme-inkpaper .mp-track-btn { color: #475569; border-color: rgba(15, 23, 42, 0.12); background: rgba(15, 23, 42, 0.04); }
 
     @keyframes popBadge {
       0% { opacity: 0; transform: translateX(-50%) scale(0.74) translateY(-10px); }
@@ -924,6 +1111,11 @@
     .feedback-pill.tier-perf { border-color: rgba(52, 211, 153, 0.72); box-shadow: 0 14px 36px rgba(52, 211, 153, 0.24); }
     .feedback-pill.tier-great { border-color: rgba(var(--accent-rgb), 0.58); box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.2); }
     .feedback-pill.tier-shield { border-color: rgba(251, 191, 36, 0.7); box-shadow: 0 14px 34px rgba(251, 191, 36, 0.22); }
+    .feedback-pill.tier-pb {
+      border-color: rgba(251, 191, 36, 0.92);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(16, 22, 36, 0.9));
+      box-shadow: 0 14px 40px rgba(251, 191, 36, 0.34), 0 0 22px rgba(253, 230, 138, 0.28);
+    }
     .fb-score { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
     .fb-main { display: flex; flex-direction: column; gap: 1px; text-align: left; }
     .fb-main-top { display: flex; align-items: center; gap: 8px; }
@@ -1749,6 +1941,14 @@
     .lb-global-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 11px; background: rgba(255, 255, 255, 0.032); border: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }
     .lb-global-row.me { border-color: rgba(var(--lg-rgb), 0.65); background: rgba(var(--lg-rgb), 0.1); }
     .lb-global-row img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+    .lb-my-rank-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; border-radius: 12px; margin-bottom: 7px; font-size: 11.5px;
+      background: linear-gradient(135deg, rgba(var(--lg-rgb), 0.2), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(var(--lg-rgb), 0.56); color: #fff;
+      box-shadow: 0 6px 18px rgba(var(--lg-rgb), 0.14);
+    }
+    .lb-my-rank-banner b { color: var(--lg-c1); font-variant-numeric: tabular-nums; }
     /* Weekly Hand Cut + Artist Capsule Card */
     .weekly-cut-card {
       background:
@@ -2026,7 +2226,7 @@
         </div>
         <div class="topbar-actions">
           <button class="soft-icon-btn" id="holiday-menu-btn" title="Зимнее оформление меню"><img class="ui-ico" src="assets/holiday-snowflake.png" alt="" /><span>Новый год</span></button>
-          <button class="soft-icon-btn" id="ambient-menu-btn" title="Фоновый АСМР-эмбиент"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Эмбиент</span></button>
+          <button class="soft-icon-btn" id="ambient-menu-btn" title="Мини-плеер: треки, громкость и дождь"><span class="music-live-dot" aria-hidden="true"></span><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Музыка</span></button>
           <button class="soft-icon-btn" id="open-settings-menu-btn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.5" fill="var(--bg)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.5" fill="var(--bg)"/></svg><span>Кастомизация</span></button>
         </div>
       </div>
@@ -2114,7 +2314,11 @@
           <div class="card news-card">
             <div class="card-header">
               <span class="card-title">Что нового</span>
-              <span class="pill-tag">v2.1</span>
+              <span class="pill-tag">v2.2</span>
+            </div>
+            <div class="news-item">
+              <h4>Мини-плеер, рекорды, чистый глаз и ранг в Топ-20</h4>
+              <p>Переключай треки прямо из шапки или холста. На карточках видны личные рекорды и освоенные навыки, есть фильтр «Новые», режим «Без подсказок (G)» с бонусом +15% Строк, полоса прогресса сессии и твоё место над Топ-20.</p>
             </div>
             <div class="news-item news-ranked-beta">
               <div class="news-beta-head">
@@ -2122,10 +2326,6 @@
                 <span class="news-beta-pill">Бета</span>
               </div>
               <p>Две лиги с отдельными страницами, 17 медалями, редкими цветными раундами в Усердии и тремя боссами со своими эмблемами — Керн, Бастион и Манекен. Баланс и очки ещё докручиваем по вашим тестам.</p>
-            </div>
-            <div class="news-item">
-              <h4>Свои треки, сундук недели и 3D-подсказки</h4>
-              <p>Добавили 3-й трек (Carbon Sight), сундук для недельного «Среза руки», пошаговые метки в сложных 3D-упражнениях и живое превью в настройках.</p>
             </div>
           </div>
 
@@ -2171,7 +2371,7 @@
         <!-- RIGHT: EXERCISE SELECTOR -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Упражнения (33)</span>
+            <span class="card-title">Упражнения (33)<span class="ex-master-stat" id="home-mastered-stat"></span></span>
             <button class="filter-btn" id="open-full-catalog-btn">Все →</button>
           </div>
           <div class="filter-pills" id="filter-pills">
@@ -2180,6 +2380,7 @@
             <button class="filter-btn" data-cat="lines"><img class="cat-ico" src="assets/cat-lines.png" alt="" /><span>Линии</span></button>
             <button class="filter-btn" data-cat="hatching"><img class="cat-ico" src="assets/cat-hatching.png" alt="" /><span>Штрихи</span></button>
             <button class="filter-btn" data-cat="perspective"><img class="cat-ico" src="assets/cat-perspective.png" alt="" /><span>Перспектива</span></button>
+            <button class="filter-btn" data-cat="unplayed">Новые</button>
           </div>
           <div class="exercise-list" id="exercise-list"></div>
         </div>
@@ -2485,6 +2686,35 @@
     </div>
   </div>
 
+  <!-- Thin Top-Edge Session Progress Bar -->
+  <div class="hud-session-bar" id="hud-session-bar" aria-hidden="true">
+    <div class="hud-session-fill" id="hud-session-fill"></div>
+  </div>
+
+  <!-- Mini Music Player Popover -->
+  <div class="music-popover" id="music-popover" role="dialog" aria-label="Мини-плеер StrokeLab">
+    <div class="mp-head">
+      <span class="mp-title"><span class="music-live-dot" aria-hidden="true"></span><span>Фоновый трек</span></span>
+      <span class="mp-now" id="mp-now-label">Выкл</span>
+    </div>
+    <button type="button" class="mp-play-btn" id="mp-play-btn">▶ Включить музыку</button>
+    <div class="mp-tracks" id="mp-tracks">
+      <button type="button" class="mp-track-btn" data-mp-amb="calm">Спокойная</button>
+      <button type="button" class="mp-track-btn" data-mp-amb="rock">Бодрый рок</button>
+      <button type="button" class="mp-track-btn" data-mp-amb="carbon">Драйв</button>
+      <button type="button" class="mp-track-btn" data-mp-amb="rain">Дождь</button>
+    </div>
+    <div class="mp-vol-row">
+      <span>Громкость</span>
+      <input type="range" id="mp-vol-slider" min="0" max="100" value="35" />
+      <span id="mp-vol-val" style="width:30px;text-align:right;font-variant-numeric:tabular-nums;">35%</span>
+    </div>
+    <div class="mp-rain-row">
+      <span>Шум дождя поверх трека</span>
+      <button type="button" class="mp-rain-btn" id="mp-rain-btn">Вкл</button>
+    </div>
+  </div>
+
   <!-- IN-GAME HUD -->
   <div class="hud-top">
     <div class="hud-group">
@@ -2502,7 +2732,9 @@
       <button class="icon-btn" id="stab-hud-btn" title="Стабилизация кисти (S)"></button>
       <button class="icon-btn" id="flip-btn" title="Отзеркалить холст (H)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/></svg></button>
       <button class="icon-btn" id="search-btn" title="Режим поискового штриха"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Поиск</span></button>
-      <button class="icon-btn" id="ambient-hud-btn" title="Музыка / Звук (M)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+      <button class="icon-btn" id="noguide-btn" title="Без подсказок — чистый глазомер (+15% Строк, G)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 20c-7 0-11-8-11-8a21.77 21.77 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a21.8 21.8 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span>Глаз</span></button>
+      <button class="icon-btn" id="hint-btn" title="Как выполнять упражнение (I)">?</button>
+      <button class="icon-btn" id="ambient-hud-btn" title="Мини-плеер (M — пауза/пуск)"><span class="music-live-dot" aria-hidden="true"></span><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
       <button class="icon-btn" id="fullscreen-btn" title="Полный экран (F)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
       <button class="icon-btn" id="open-settings-hud-btn" title="Настройки"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.5" fill="var(--bg)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.5" fill="var(--bg)"/></svg></button>
       <button class="icon-btn" id="clear-btn" title="Обновить (Space)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
@@ -2523,6 +2755,22 @@
     <span class="ft-sep"></span>
     <button class="icon-btn" id="free-save-btn" title="Сохранить скетч в PNG" style="padding:5px 9px;">PNG</button>
     <button class="icon-btn" id="free-to-card-btn" title="Перенести рисунок в карточку профиля" style="padding:5px 9px;">В профиль</button>
+  </div>
+
+  <!-- Compact First-Time / On-Demand Exercise Mini-Hint -->
+  <div class="hud-hint-card" id="hud-hint-card" role="status" aria-live="polite">
+    <div class="hhc-ico" id="hhc-ico" aria-hidden="true"></div>
+    <div class="hhc-body">
+      <div class="hhc-top">
+        <span class="hhc-badge" id="hhc-badge">ПРЯМАЯ</span>
+        <span class="hhc-key">Исчезнет, когда начнёшь · I — открыть снова</span>
+      </div>
+      <div class="hhc-text" id="hhc-text">Проведи одну быструю прямую от точки 1 к точке 2.</div>
+    </div>
+    <div class="hhc-actions">
+      <button type="button" class="hhc-btn accent" id="hhc-replay-btn" style="display:none;">Показать</button>
+      <button type="button" class="hhc-close" id="hhc-close-btn" title="Скрыть">✕</button>
+    </div>
   </div>
 
   <!-- 5-Metric Pop-in Feedback Pill -->
@@ -2547,6 +2795,7 @@
   <!-- Prompt Banner -->
   <div class="prompt-banner" id="prompt-banner">
     <span id="prompt-text">Соедини две точки одним движением</span>
+    <button type="button" class="ghost-replay-btn" id="ghost-replay-btn" title="Показать дугу ещё раз">↻ Показать дугу</button>
     <button type="button" class="retry-angle-btn" id="retry-angle-btn" title="Повторить этот же ракурс (R)">↺ Повторить (R)</button>
     <div class="ghost-timer" id="ghost-timer"><div class="ghost-timer-fill" id="ghost-timer-fill"></div></div>
   </div>
@@ -3024,6 +3273,16 @@
       const holidayMenuBtn = document.getElementById('holiday-menu-btn');
       const snowLayer = document.getElementById('snow-layer');
       const ambientHudBtn = document.getElementById('ambient-hud-btn');
+      const noguideBtn = document.getElementById('noguide-btn');
+      const hudSessionBar = document.getElementById('hud-session-bar');
+      const hudSessionFill = document.getElementById('hud-session-fill');
+      const homeMasteredStat = document.getElementById('home-mastered-stat');
+      const musicPopover = document.getElementById('music-popover');
+      const mpNowLabel = document.getElementById('mp-now-label');
+      const mpPlayBtn = document.getElementById('mp-play-btn');
+      const mpVolSlider = document.getElementById('mp-vol-slider');
+      const mpVolVal = document.getElementById('mp-vol-val');
+      const mpRainBtn = document.getElementById('mp-rain-btn');
       const profileModal = document.getElementById('profile-modal');
       const tabLogin = document.getElementById('tab-login');
       const tabRegister = document.getElementById('tab-register');
@@ -3238,7 +3497,7 @@
         soundMaster: true, soundNib: true, soundChime: true, tapStyle: 'wood', volume: 0.75,
         ambientOn: false, ambientMode: 'cozy', ambientRain: true, ambientVol: 0.35,
         vfx: 'lite', focus: 'balanced', diff: 'normal', rounds: 10,
-        fadeGuides: true, autoAdapt: true, searchMode: false,
+        fadeGuides: true, noGuide: false, autoAdapt: true, searchMode: false,
         customSet: ['bean', 'pose', 'loomis', 'symmetry', 'ellipse']
       };
 
@@ -3639,7 +3898,11 @@
           if (!rows || rows.length === 0) {
             panel.innerHTML = '<div class="top-row" style="color:var(--muted);">Пока нет записей — стань первым в Топ-20!</div>';
           } else {
-            panel.innerHTML = rows.map((r, i) => {
+            const myIdx = rows.findIndex(r => r.player_id === myId);
+            const myBanner = myIdx >= 0
+              ? `<div class="lb-my-rank-banner"><span>Твоё место в Топ-20: <b>#${myIdx + 1}</b></span><b>${isVal ? `${rows[myIdx].vr || 0} VR` : `${rows[myIdx].dp || 0} DP`}</b></div>`
+              : '';
+            panel.innerHTML = myBanner + rows.map((r, i) => {
               const tier = isVal ? (VALOR_TIERS[Math.min(VALOR_TIERS.length - 1, r.val_tier || 0)]) : (DILIGENCE_TIERS[Math.min(DILIGENCE_TIERS.length - 1, r.dil_tier || 0)]);
               const extra = isVal ? `☠ ${r.bosses_defeated || 0}` : `✦ ${r.rare_clears || 0}`;
               const pts = isVal ? `${r.vr || 0} VR` : `${r.dp || 0} DP`;
@@ -4860,7 +5123,7 @@
           const k = localStorage.key(i);
           if (k && k.startsWith('strokelab_')) storage[k] = localStorage.getItem(k);
         }
-        const payload = JSON.stringify({ app: 'StrokeLab', version: '0.8', exportedAt: new Date().toISOString(), storage }, null, 2);
+        const payload = JSON.stringify({ app: 'StrokeLab', version: '2.2', exportedAt: new Date().toISOString(), storage }, null, 2);
         const blob = new Blob([payload], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -4885,7 +5148,7 @@
             Object.entries(data.storage).forEach(([k, v]) => {
               if (typeof k === 'string' && k.startsWith('strokelab_') && typeof v === 'string') localStorage.setItem(k, v);
             });
-            loadPrefs(); applyVisualPrefs(); syncSettingsUI(); refreshProfileUI(); renderDailies(); renderExerciseList(); renderSavedAccounts();
+            loadPrefs(); applyVisualPrefs(); syncSettingsUI(); refreshProfileUI(); renderDailies(); renderWeeklyCut(); renderExerciseList(); renderCatalogFull(); renderRankedView(); renderLeagueHub(activeLeagueHub); renderRetentionAndMastery(); renderShopView(); renderSavedAccounts();
             playWoodClick(420, 0.05);
             authErrorEl.style.color = 'var(--good)';
             authErrorEl.textContent = 'Данные и прогресс восстановлены!';
@@ -6252,11 +6515,24 @@
 
       // Progressive fade calculation (anti-tracing)
       function getGuideFadeState() {
+        if (prefs.noGuide && mode !== 'free' && mode !== 'benchmark' && !isRushMode()) return { alphaMul: 0, timedHideAt: 0 };
         if (!prefs.fadeGuides || mode === 'free' || mode === 'benchmark' || isRushMode()) return { alphaMul: 1, timedHideAt: Infinity };
         const frac = roundIndex / Math.max(1, prefs.rounds - 1);
         if (frac < 0.35) return { alphaMul: 1.0, timedHideAt: Infinity };
         if (frac < 0.7) return { alphaMul: 0.45, timedHideAt: Infinity };
         return { alphaMul: 0.85, timedHideAt: performance.now() + 1000 };
+      }
+      function updateHudSessionBar(doneCount) {
+        if (!hudSessionBar || !hudSessionFill) return;
+        const show = menuOverlay.classList.contains('hidden') && mode !== 'free' && !isRushMode();
+        hudSessionBar.classList.toggle('visible', show);
+        hudSessionBar.classList.toggle('is-diligence', rankedState.active && rankedState.kind === 'diligence');
+        hudSessionBar.classList.toggle('is-valor', rankedState.active && rankedState.kind === 'valor');
+        hudSessionBar.classList.toggle('is-noguide', !rankedState.active && !!prefs.noGuide);
+        if (!show) { hudSessionFill.style.width = '0%'; return; }
+        const totalR = Math.max(1, getActiveRoundCount());
+        const pct = Math.min(100, Math.max(0, (doneCount / totalR) * 100));
+        hudSessionFill.style.width = `${pct.toFixed(1)}%`;
       }
 
       function nextChallengeType() {
@@ -6372,6 +6648,7 @@
         if (mode === 'free') {
           currentChallenge = null; updateRoundPrompt();
           ghostTimer.style.display = 'none'; roundPillEl.style.display = 'none'; avgPillEl.style.display = 'none';
+          updateHudSessionBar(0);
           scheduleRender(); return;
         }
 
@@ -6383,6 +6660,7 @@
         } else {
           roundNumEl.textContent = `${roundIndex + 1} / ${totalR}`;
         }
+        updateHudSessionBar(roundIndex);
 
         let basePrompt = 'Впиши эллипс, касающийся всех сторон';
         ghostTimer.style.display = 'none';
@@ -6999,12 +7277,14 @@
         paintMini(fbAcc, res.accuracy); paintMini(fbSmooth, res.smoothness);
         paintMini(fbTempo, res.tempo); paintMini(fbPress, res.press); paintMini(fbCtrl, res.control);
 
-        feedbackPill.classList.remove('visible', 'tier-perf', 'tier-great', 'tier-shield');
-        if (shieldSaved) feedbackPill.classList.add('tier-shield');
+        feedbackPill.classList.remove('visible', 'tier-perf', 'tier-great', 'tier-shield', 'tier-pb');
+        if (pbRes.isNewPB) feedbackPill.classList.add('tier-pb');
+        else if (shieldSaved) feedbackPill.classList.add('tier-shield');
         else if (res.total >= 92) feedbackPill.classList.add('tier-perf');
         else if (res.total >= 82) feedbackPill.classList.add('tier-great');
         void feedbackPill.offsetWidth; feedbackPill.classList.add('visible');
         sessionResults.push(res);
+        updateHudSessionBar(roundIndex + 1);
         if (mode === 'benchmark' && currentStroke.length > 1) {
           res.benchSample = currentStroke.filter((_, idx) => idx % 4 === 0 || idx === currentStroke.length - 1).map(pt => ({
             x: +(pt.x / Math.max(1, width)).toFixed(3),
@@ -7157,8 +7437,13 @@
           saveBenchData(bench);
         }
 
-        const earnedInk = 25 + (avgTotal >= 80 ? 20 : avgTotal >= 68 ? 10 : 0);
+        const baseInk = 25 + (avgTotal >= 80 ? 20 : avgTotal >= 68 ? 10 : 0);
+        const noGuideBonus = (prefs.noGuide && mode !== 'free' && !isRushMode() && avgTotal >= 68) ? Math.round(baseInk * 0.15) : 0;
+        const earnedInk = baseInk + noGuideBonus;
         grantInk(earnedInk);
+        if (noGuideBonus > 0 && sumDiagnosis) {
+          sumDiagnosis.innerHTML += `<br><span style="color:#fde68a;font-weight:700;">✦ Без подсказок: +${noGuideBonus} Строк бонусом</span>`;
+        }
 
         // Ranked DP / VR / Boss Rewards (Anti-Easy-Farm)
         if (sumRankedBanner) sumRankedBanner.className = 'sum-ranked-banner';
@@ -7554,6 +7839,7 @@
 
       function drawStepGuideLine(pts, stepIdx, totalSteps, alphaMul = 0.78) {
         if (!pts || pts.length < 2) return;
+        if (prefs.noGuide && !evaluationState) return;
         const pA = pts[0], pB = pts[pts.length - 1];
         ctx.save();
         ctx.setLineDash([6, 6]);
@@ -7617,11 +7903,11 @@
         } else {
           if (currentChallenge) {
             const c = currentChallenge, now = performance.now();
-            const showTimedGuide = evaluationState || now <= (c.guideHideAt || Infinity);
-            const gAlpha = evaluationState ? 1 : (c.guideAlphaMul || 1);
+            const showTimedGuide = evaluationState || now <= (c.guideHideAt ?? Infinity);
+            const gAlpha = evaluationState ? 1 : (c.guideAlphaMul ?? 1);
 
             if (c.type === 'strike' || c.type === 'linerush') {
-              if (evaluationState || c.type === 'linerush') {
+              if (evaluationState || (c.type === 'linerush' && !prefs.noGuide)) {
                 ctx.save(); ctx.setLineDash([7, 7]);
                 ctx.strokeStyle = c.type === 'linerush' ? `rgba(${accentRgb}, 0.24)` : `rgba(${accentRgb}, 0.6)`;
                 ctx.lineWidth = c.type === 'linerush' ? 1.8 : 2.2;
@@ -8427,15 +8713,31 @@
       // ================= MENU & SETTINGS BINDINGS =================
       function renderExerciseList() {
         const stats = loadExStats();
+        const mInfo = getMasteryInfo();
+        if (homeMasteredStat) {
+          homeMasteredStat.textContent = mInfo.mastered > 0 ? `· ✓ ${mInfo.mastered}` : '';
+        }
         exerciseListEl.innerHTML = '';
-        EXERCISES.filter(ex => activeCategory === 'all' || ex.cat === activeCategory).forEach((ex, idx) => {
+        const list = EXERCISES.filter(ex => {
+          if (activeCategory === 'all') return true;
+          if (activeCategory === 'unplayed') return !stats[ex.id] || !stats[ex.id].count;
+          return ex.cat === activeCategory;
+        });
+        if (list.length === 0) {
+          exerciseListEl.innerHTML = `<div style="padding:18px 12px;text-align:center;color:var(--muted);font-size:12px;">Все упражнения уже попробовал! Выбери категорию сверху.</div>`;
+          return;
+        }
+        list.forEach((ex, idx) => {
           const st = stats[ex.id];
-          const avgBadge = st ? ` · ${toPts(st.sum / st.count)} очк.` : '';
+          const isMastered = !!mInfo.exMap[ex.id]?.isMastered;
+          const avgBadge = st ? ` · ${toPts(st.sum / st.count)}` : '';
+          const pbTag = st?.best ? `<span class="ex-pb-pill" title="Личный рекорд (PB)">★ ${toPts(st.best)}</span>` : '';
+          const mastTag = isMastered ? `<span class="ex-master-check" title="Освоено: 15+ раундов, ср. 800+, макс. 850+">✓</span>` : '';
           const btn = document.createElement('button');
-          btn.className = 'ex-tile stagger-item';
+          btn.className = 'ex-tile stagger-item' + (isMastered ? ' is-mastered' : '');
           btn.style.setProperty('--i', Math.min(idx, 12));
-          btn.title = st?.best ? `Личный рекорд (PB): ${toPts(st.best)} очк.` : ex.desc;
-          btn.innerHTML = `<div class="ex-thumb">${ex.thumb}</div><div class="ex-body"><div class="ex-body-top"><h4>${ex.name}</h4><span class="ex-badge">${ex.tag}${avgBadge}</span></div><p>${ex.desc}</p></div>`;
+          btn.title = st?.best ? `Личный рекорд (PB): ${toPts(st.best)} очк. · Попыток: ${st.count}` : ex.desc;
+          btn.innerHTML = `<div class="ex-thumb">${ex.thumb}</div><div class="ex-body"><div class="ex-body-top"><h4>${ex.name}</h4><span class="ex-badges">${pbTag}<span class="ex-badge">${ex.tag}${avgBadge}</span>${mastTag}</span></div><p>${ex.desc}</p></div>`;
           btn.addEventListener('click', () => startSession(ex.id));
           exerciseListEl.appendChild(btn);
         });
@@ -8895,6 +9197,7 @@
         swFadeGuides.classList.toggle('on', !!prefs.fadeGuides);
         swAutoAdapt.classList.toggle('on', !!prefs.autoAdapt);
         swSearchMode.classList.toggle('on', !!prefs.searchMode);
+        if (noguideBtn) noguideBtn.classList.toggle('active-toggle', !!prefs.noGuide);
         setVolumeEl.value = Math.round(prefs.volume * 100);
         const thickPct = Math.round((prefs.thickness || 1.0) * 100);
         setThicknessEl.value = thickPct;
@@ -8911,8 +9214,47 @@
         setStabValEl.textContent = stab === 0 ? 'Выкл' : `${stab}%`;
         document.querySelectorAll('.stab-opt').forEach(b => b.classList.toggle('active', parseInt(b.dataset.stab, 10) === stab));
         document.querySelectorAll('.hand-opt').forEach(b => b.classList.toggle('active', b.dataset.hand === (prefs.handedness || 'right')));
+        syncMusicPopover();
         renderBrushPreview();
       }
+
+      const AMBIENT_LABELS = { calm: 'Спокойная', rock: 'Бодрый рок', carbon: 'Драйв', rain: 'Дождь' };
+      function syncMusicPopover() {
+        const playing = !!(prefs.soundMaster && prefs.ambientOn);
+        const curMode = normalizeAmbientMode(prefs.ambientMode);
+        if (ambientMenuBtn) ambientMenuBtn.classList.toggle('is-playing', playing);
+        if (ambientHudBtn) ambientHudBtn.classList.toggle('is-playing', playing);
+        if (mpNowLabel) mpNowLabel.textContent = playing ? (AMBIENT_LABELS[curMode] || 'Вкл') : 'Выкл';
+        if (mpPlayBtn) {
+          mpPlayBtn.classList.toggle('active', playing);
+          mpPlayBtn.textContent = playing ? '⏸ Пауза' : '▶ Включить музыку';
+        }
+        document.querySelectorAll('.mp-track-btn').forEach(b => b.classList.toggle('active', b.dataset.mpAmb === curMode));
+        const pct = Math.round((prefs.ambientVol ?? 0.35) * 100);
+        if (mpVolSlider) mpVolSlider.value = pct;
+        if (mpVolVal) mpVolVal.textContent = `${pct}%`;
+        if (mpRainBtn) {
+          const rOn = prefs.ambientRain !== false;
+          mpRainBtn.classList.toggle('active', rOn);
+          mpRainBtn.textContent = rOn ? 'Вкл' : 'Выкл';
+        }
+      }
+      function toggleMusicPopover(anchorEl) {
+        if (!musicPopover) return;
+        const willOpen = !musicPopover.classList.contains('open');
+        if (willOpen) {
+          syncMusicPopover();
+          if (anchorEl) {
+            const rect = anchorEl.getBoundingClientRect();
+            musicPopover.style.top = `${Math.min(window.innerHeight - 250, Math.round(rect.bottom + 8))}px`;
+            const rightPx = Math.max(12, Math.round(window.innerWidth - rect.right));
+            musicPopover.style.right = `${Math.min(window.innerWidth - 280, rightPx)}px`;
+          }
+          playWoodClick(340, 0.035);
+        }
+        musicPopover.classList.toggle('open', willOpen);
+      }
+      const closeMusicPopover = () => { if (musicPopover) musicPopover.classList.remove('open'); };
 
       const toggleAmbient = () => {
         prefs.ambientOn = !prefs.ambientOn;
@@ -8920,8 +9262,45 @@
         savePrefs(); applyVisualPrefs(); syncSettingsUI(); updateAmbientAudio();
         if (prefs.ambientOn) playWoodClick(340, 0.04);
       };
-      ambientMenuBtn.addEventListener('click', toggleAmbient);
-      ambientHudBtn.addEventListener('click', toggleAmbient);
+      const toggleNoGuide = () => {
+        prefs.noGuide = !prefs.noGuide;
+        playWoodClick(prefs.noGuide ? 420 : 310, 0.04);
+        savePrefs(); syncSettingsUI();
+        if (currentChallenge && !evaluationState && mode !== 'free' && !isRushMode()) {
+          const fade = getGuideFadeState();
+          currentChallenge.guideAlphaMul = rankedState.isGoldTrial ? Math.min(fade.alphaMul, 0.65) : fade.alphaMul;
+          currentChallenge.guideHideAt = rankedState.isGoldTrial ? Math.min(currentChallenge.guideHideAt ?? Infinity, fade.timedHideAt) : fade.timedHideAt;
+        }
+        updateHudSessionBar(roundIndex);
+        scheduleRender();
+      };
+      if (noguideBtn) noguideBtn.addEventListener('click', toggleNoGuide);
+      ambientMenuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMusicPopover(ambientMenuBtn); });
+      ambientHudBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMusicPopover(ambientHudBtn); });
+      if (mpPlayBtn) mpPlayBtn.addEventListener('click', () => { toggleAmbient(); });
+      document.querySelectorAll('.mp-track-btn').forEach(b => b.addEventListener('click', () => {
+        prefs.ambientMode = b.dataset.mpAmb;
+        prefs.ambientOn = true;
+        if (!prefs.soundMaster) prefs.soundMaster = true;
+        musicTick = 0; playWoodClick(350, 0.04);
+        savePrefs(); applyVisualPrefs(); syncSettingsUI(); updateAmbientAudio();
+      }));
+      if (mpVolSlider) mpVolSlider.addEventListener('input', () => {
+        const pct = parseInt(mpVolSlider.value, 10);
+        prefs.ambientVol = pct / 100;
+        if (mpVolVal) mpVolVal.textContent = `${pct}%`;
+        if (setAmbientVol) setAmbientVol.value = pct;
+        savePrefs(); updateAmbientAudio();
+      });
+      if (mpRainBtn) mpRainBtn.addEventListener('click', () => {
+        prefs.ambientRain = !(prefs.ambientRain !== false);
+        playWoodClick(330, 0.035); savePrefs(); syncSettingsUI(); updateAmbientAudio();
+      });
+      document.addEventListener('click', (e) => {
+        if (!musicPopover || !musicPopover.classList.contains('open')) return;
+        if (musicPopover.contains(e.target) || e.target === ambientMenuBtn || e.target === ambientHudBtn || ambientMenuBtn.contains(e.target) || ambientHudBtn.contains(e.target)) return;
+        closeMusicPopover();
+      });
       const toggleHoliday = () => {
         prefs.holiday = !(prefs.holiday !== false);
         playWoodClick(380, 0.04); savePrefs(); applyVisualPrefs(); syncSettingsUI();
@@ -9121,6 +9500,8 @@
       function openMenu() {
         playWoodClick(290, 0.04); clearTimeout(advanceTimer); clearInterval(rushTimerId); rushTimerId = null; cancelAnimationFrame(ghostAnimId); stopTabletGlide();
         clearRankedHUD();
+        closeMusicPopover();
+        if (hudSessionBar) hudSessionBar.classList.remove('visible');
         canvasFlipped = false; flipBtn.classList.remove('active-toggle');
         summaryModal.classList.remove('open'); menuOverlay.classList.remove('hidden');
         syncFreeUI();
@@ -9168,9 +9549,11 @@
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (e.code === 'KeyM') { e.preventDefault(); toggleAmbient(); return; }
+        if (e.code === 'Escape' && musicPopover && musicPopover.classList.contains('open')) { closeMusicPopover(); return; }
         if (!menuOverlay.classList.contains('hidden')) return;
         if (e.code === 'Space') { e.preventDefault(); clearBtn.click(); }
         else if (e.code === 'KeyH') { e.preventDefault(); flipBtn.click(); }
+        else if (e.code === 'KeyG') { e.preventDefault(); toggleNoGuide(); }
         else if (e.code === 'KeyR' && evaluationState && !rankedState.active && !isRushMode()) { e.preventDefault(); retrySameAngle(); }
         else if (e.code === 'KeyB') { e.preventDefault(); brushHudBtn.click(); }
         else if (e.code === 'KeyS') { e.preventDefault(); stabHudBtn.click(); }
